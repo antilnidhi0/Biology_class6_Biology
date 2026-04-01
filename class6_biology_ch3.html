@@ -1,0 +1,1976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 3: Mindful Eating 🥗 | Class 6 Science</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green: #22c55e; --green-dark: #15803d; --green-light: #dcfce7;
+  --orange: #f97316; --orange-light: #fff7ed; --orange-dark: #c2410c;
+  --blue: #3b82f6; --blue-light: #eff6ff; --purple: #a855f7;
+  --pink: #ec4899; --yellow: #eab308; --red: #ef4444;
+  --bg: #f0fdf4; --card: #ffffff; --text: #1a2e1a; --muted: #6b7280;
+  --shadow: 0 4px 24px rgba(34,197,94,0.12);
+  --radius: 20px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Nunito', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden; }
+
+/* ═══ HEADER ═══ */
+header {
+  background: linear-gradient(135deg, #15803d 0%, #166534 40%, #1a4731 100%);
+  color: white; padding: 0; position: sticky; top: 0; z-index: 1000;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+.header-top { display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; }
+.logo { font-family: 'Baloo 2', cursive; font-size: 1.4rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+.nav-tabs { display: flex; gap: 4px; overflow-x: auto; padding: 0 16px 8px; }
+.nav-tab {
+  background: rgba(255,255,255,0.12); border: none; color: white;
+  padding: 7px 14px; border-radius: 30px; cursor: pointer; font-family: 'Nunito', sans-serif;
+  font-size: 0.8rem; font-weight: 700; white-space: nowrap; transition: all 0.2s;
+  display: flex; align-items: center; gap: 5px;
+}
+.nav-tab:hover, .nav-tab.active { background: rgba(255,255,255,0.25); transform: translateY(-1px); }
+.nav-tab.active { background: var(--orange); }
+
+/* ═══ MAIN ═══ */
+main { max-width: 1100px; margin: 0 auto; padding: 20px 16px; }
+.section { display: none; }
+.section.active { display: block; }
+
+/* ═══ CARDS ═══ */
+.card {
+  background: var(--card); border-radius: var(--radius); padding: 24px;
+  box-shadow: var(--shadow); margin-bottom: 20px; border: 2px solid transparent;
+  transition: all 0.3s;
+}
+.card:hover { border-color: var(--green); transform: translateY(-2px); }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.section-title {
+  font-family: 'Baloo 2', cursive; font-size: 1.8rem; font-weight: 800;
+  color: var(--green-dark); margin-bottom: 20px; display: flex; align-items: center; gap: 10px;
+}
+
+/* ═══ THEORY CARDS ═══ */
+.theory-card {
+  background: white; border-radius: 16px; border: 2px solid #e2e8f0;
+  overflow: hidden; cursor: pointer; transition: all 0.3s;
+}
+.theory-card:hover { border-color: var(--green); box-shadow: 0 8px 24px rgba(34,197,94,0.15); }
+.theory-card-header {
+  background: linear-gradient(135deg, var(--green), var(--green-dark));
+  color: white; padding: 16px 20px; display: flex; align-items: center; gap: 12px;
+}
+.theory-card-header .icon { font-size: 2rem; }
+.theory-card-header h3 { font-family: 'Baloo 2', cursive; font-size: 1.1rem; font-weight: 700; }
+.theory-card-body { padding: 16px 20px; max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+.theory-card.open .theory-card-body { max-height: 600px; }
+.theory-card-body p { line-height: 1.7; color: #374151; margin-bottom: 10px; font-size: 0.95rem; }
+.nutrient-badge {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px;
+  border-radius: 20px; font-size: 0.85rem; font-weight: 700; margin: 4px;
+}
+.badge-carb { background: #fef9c3; color: #854d0e; }
+.badge-fat { background: #fce7f3; color: #9d174d; }
+.badge-protein { background: #dbeafe; color: #1e40af; }
+.badge-vitamin { background: #dcfce7; color: #166534; }
+.badge-mineral { background: #ede9fe; color: #6d28d9; }
+
+/* Glossary */
+.glossary-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.glossary-item {
+  background: linear-gradient(135deg, #f0fdf4, #dcfce7); border-radius: 12px;
+  padding: 14px; border: 2px solid var(--green-light); cursor: pointer; transition: all 0.2s;
+}
+.glossary-item:hover { transform: scale(1.03); border-color: var(--green); }
+.glossary-item strong { color: var(--green-dark); display: block; margin-bottom: 4px; font-size: 0.9rem; }
+.glossary-item span { font-size: 0.8rem; color: #4b5563; display: none; }
+.glossary-item.open span { display: block; }
+
+/* ═══ ANIMATIONS ═══ */
+.anim-container { background: #1a2e1a; border-radius: 16px; overflow: hidden; position: relative; }
+.anim-canvas { width: 100%; display: block; border-radius: 16px; }
+.anim-controls { display: flex; gap: 10px; justify-content: center; padding: 12px; flex-wrap: wrap; }
+.btn {
+  padding: 8px 18px; border-radius: 30px; border: none; cursor: pointer;
+  font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.85rem;
+  transition: all 0.2s; display: inline-flex; align-items: center; gap: 6px;
+}
+.btn-green { background: var(--green); color: white; }
+.btn-green:hover { background: var(--green-dark); transform: translateY(-1px); }
+.btn-orange { background: var(--orange); color: white; }
+.btn-orange:hover { background: var(--orange-dark); }
+.btn-blue { background: var(--blue); color: white; }
+.btn-purple { background: var(--purple); color: white; }
+.btn-outline { background: white; color: var(--green-dark); border: 2px solid var(--green); }
+.anim-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.anim-tab {
+  padding: 8px 16px; border-radius: 20px; border: 2px solid #e2e8f0;
+  cursor: pointer; font-weight: 700; font-size: 0.8rem; background: white;
+  transition: all 0.2s; color: var(--muted);
+}
+.anim-tab.active { background: var(--green); border-color: var(--green); color: white; }
+
+/* ═══ 3D MODEL ═══ */
+.model-canvas { border-radius: 16px; cursor: grab; }
+.model-canvas:active { cursor: grabbing; }
+.model-info { background: linear-gradient(135deg, #1a2e1a, #15803d); color: white; border-radius: 12px; padding: 16px; margin-top: 12px; }
+
+/* ═══ PRACTICE ═══ */
+.doctor-chat {
+  background: linear-gradient(135deg, #1a2e1a, #166534);
+  border-radius: 20px; overflow: hidden;
+}
+.doctor-header {
+  background: rgba(255,255,255,0.1); padding: 16px 20px;
+  display: flex; align-items: center; gap: 12px;
+}
+.doctor-avatar {
+  width: 50px; height: 50px; border-radius: 50%; background: var(--orange);
+  display: flex; align-items: center; justify-content: center; font-size: 1.5rem;
+  border: 3px solid white;
+}
+.doctor-name { color: white; }
+.doctor-name strong { display: block; font-size: 1rem; font-family: 'Baloo 2', cursive; }
+.doctor-name span { font-size: 0.75rem; opacity: 0.8; }
+.chat-messages { padding: 16px; min-height: 200px; max-height: 350px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+.msg { max-width: 85%; padding: 12px 16px; border-radius: 16px; line-height: 1.5; font-size: 0.9rem; }
+.msg-doctor { background: rgba(255,255,255,0.15); color: white; align-self: flex-start; border-bottom-left-radius: 4px; }
+.msg-user { background: var(--orange); color: white; align-self: flex-end; border-bottom-right-radius: 4px; }
+.msg-correct { background: #15803d; color: white; align-self: flex-start; }
+.msg-wrong { background: #dc2626; color: white; align-self: flex-start; }
+.chat-input-area { padding: 12px 16px; background: rgba(255,255,255,0.05); }
+.practice-q-container { padding: 16px; }
+.practice-q {
+  background: rgba(255,255,255,0.1); border-radius: 14px; padding: 16px;
+  color: white; margin-bottom: 12px;
+}
+.practice-q p { font-weight: 700; margin-bottom: 12px; }
+.practice-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.opt-btn {
+  background: rgba(255,255,255,0.1); border: 2px solid rgba(255,255,255,0.2);
+  color: white; padding: 10px 12px; border-radius: 10px; cursor: pointer;
+  text-align: left; font-size: 0.85rem; font-family: 'Nunito', sans-serif;
+  font-weight: 600; transition: all 0.2s;
+}
+.opt-btn:hover { background: rgba(255,255,255,0.2); }
+.opt-btn.correct { background: #15803d; border-color: #22c55e; }
+.opt-btn.wrong { background: #dc2626; border-color: #ef4444; }
+
+/* ═══ QUIZ ═══ */
+.quiz-container { background: white; border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); }
+.quiz-header { background: linear-gradient(135deg, var(--purple), #7e22ce); color: white; padding: 20px; }
+.quiz-progress { background: rgba(255,255,255,0.3); border-radius: 10px; height: 8px; margin-top: 12px; }
+.quiz-progress-fill { background: white; height: 100%; border-radius: 10px; transition: width 0.5s; }
+.quiz-body { padding: 24px; }
+.quiz-q { font-size: 1.1rem; font-weight: 700; margin-bottom: 20px; color: var(--text); line-height: 1.5; }
+.quiz-options { display: grid; gap: 10px; }
+.quiz-opt {
+  border: 2px solid #e2e8f0; border-radius: 12px; padding: 14px 18px;
+  cursor: pointer; transition: all 0.2s; font-weight: 600; text-align: left;
+  background: white; font-family: 'Nunito', sans-serif; font-size: 0.95rem;
+}
+.quiz-opt:hover { border-color: var(--purple); background: #faf5ff; }
+.quiz-opt.correct { background: #f0fdf4; border-color: var(--green); color: var(--green-dark); }
+.quiz-opt.wrong { background: #fef2f2; border-color: var(--red); color: #991b1b; }
+.quiz-feedback { border-radius: 12px; padding: 16px; margin-top: 16px; font-size: 0.9rem; line-height: 1.6; display: none; }
+.quiz-feedback.show { display: block; }
+.feedback-correct { background: #f0fdf4; border: 2px solid var(--green); color: var(--green-dark); }
+.feedback-wrong { background: #fef2f2; border: 2px solid var(--red); color: #991b1b; }
+.level-badge { padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; }
+.level-easy { background: #dcfce7; color: #166534; }
+.level-medium { background: #fef9c3; color: #854d0e; }
+.level-hard { background: #fce7f3; color: #9d174d; }
+.quiz-score { text-align: center; padding: 40px; }
+.score-circle {
+  width: 120px; height: 120px; border-radius: 50%; margin: 0 auto 20px;
+  background: conic-gradient(var(--green) var(--pct), #e2e8f0 0);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem; font-weight: 900; color: var(--green-dark);
+  font-family: 'Baloo 2', cursive;
+  box-shadow: 0 4px 20px rgba(34,197,94,0.3);
+}
+
+/* ═══ AI DOCTOR ═══ */
+.ai-section { background: white; border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); }
+.ai-header {
+  background: linear-gradient(135deg, #1e3a5f, #1e40af);
+  padding: 20px; display: flex; align-items: center; gap: 16px;
+}
+.ai-avatar-big {
+  width: 70px; height: 70px; background: linear-gradient(135deg, var(--orange), #f59e0b);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 2.5rem; border: 3px solid white; flex-shrink: 0;
+}
+.ai-chat-area { height: 320px; overflow-y: auto; padding: 20px; background: #f8fafc; display: flex; flex-direction: column; gap: 12px; }
+.ai-msg-doc { background: white; border-radius: 16px; border-bottom-left-radius: 4px; padding: 14px; max-width: 80%; border: 2px solid #e2e8f0; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.ai-msg-user { background: #1e40af; color: white; border-radius: 16px; border-bottom-right-radius: 4px; padding: 14px; max-width: 80%; align-self: flex-end; }
+.ai-input-area { padding: 16px; border-top: 2px solid #e2e8f0; background: white; }
+.ai-input-row { display: flex; gap: 10px; }
+.ai-input {
+  flex: 1; border: 2px solid #e2e8f0; border-radius: 12px; padding: 10px 14px;
+  font-family: 'Nunito', sans-serif; font-size: 0.9rem; outline: none;
+}
+.ai-input:focus { border-color: var(--blue); }
+.ai-quick { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.quick-btn {
+  background: #eff6ff; color: #1e40af; border: 2px solid #bfdbfe;
+  padding: 6px 12px; border-radius: 20px; cursor: pointer;
+  font-size: 0.75rem; font-weight: 700; font-family: 'Nunito', sans-serif;
+  transition: all 0.2s;
+}
+.quick-btn:hover { background: #1e40af; color: white; }
+.lang-toggle { display: flex; gap: 8px; margin-bottom: 10px; }
+.lang-btn { padding: 5px 12px; border-radius: 15px; border: 2px solid #e2e8f0; cursor: pointer; font-size: 0.8rem; font-weight: 700; background: white; transition: all 0.2s; }
+.lang-btn.active { background: var(--blue); color: white; border-color: var(--blue); }
+.loading-dots { display: inline-flex; gap: 4px; }
+.loading-dots span { width: 8px; height: 8px; border-radius: 50%; background: var(--green); animation: bounce 1s infinite; }
+.loading-dots span:nth-child(2) { animation-delay: 0.15s; }
+.loading-dots span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes bounce { 0%,60%,100%{transform:translateY(0)} 30%{transform:translateY(-8px)} }
+
+/* ═══ FUN ZONE ═══ */
+.game-card { background: white; border-radius: 20px; padding: 24px; box-shadow: var(--shadow); margin-bottom: 20px; }
+.game-title { font-family: 'Baloo 2', cursive; font-size: 1.3rem; font-weight: 800; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+.who-am-i { background: linear-gradient(135deg, #7c3aed, #5b21b6); color: white; border-radius: 14px; padding: 20px; text-align: center; }
+.clue { font-size: 1.1rem; font-weight: 600; margin-bottom: 16px; padding: 14px; background: rgba(255,255,255,0.15); border-radius: 10px; }
+.who-input { width: 100%; padding: 12px 16px; border-radius: 10px; border: 3px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.1); color: white; font-size: 1rem; font-family: 'Nunito', sans-serif; outline: none; }
+.who-input::placeholder { color: rgba(255,255,255,0.5); }
+.who-input:focus { border-color: white; }
+.disease-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+.disease-card { background: linear-gradient(135deg, #fff7ed, #fed7aa); border-radius: 12px; padding: 16px; text-align: center; cursor: pointer; border: 2px solid transparent; transition: all 0.2s; }
+.disease-card:hover { border-color: var(--orange); transform: scale(1.02); }
+.disease-card.matched { border-color: var(--green); background: linear-gradient(135deg, #f0fdf4, #dcfce7); }
+.disease-icon { font-size: 2rem; margin-bottom: 8px; }
+.experiment-area { background: linear-gradient(135deg, #f0f9ff, #e0f2fe); border-radius: 14px; padding: 20px; }
+.test-tube-row { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin: 16px 0; }
+.test-tube-wrap { text-align: center; cursor: pointer; }
+.test-tube {
+  width: 50px; height: 100px; border-radius: 0 0 25px 25px; border: 3px solid #94a3b8;
+  position: relative; overflow: hidden; margin: 0 auto 8px; background: rgba(255,255,255,0.7);
+  transition: all 0.3s;
+}
+.test-tube-fill { position: absolute; bottom: 0; left: 0; right: 0; height: 60%; transition: background 0.8s; background: rgba(200,230,255,0.5); }
+.test-tube-label { font-size: 0.75rem; font-weight: 700; color: var(--text); }
+
+/* ═══ PARENTS PORTAL ═══ */
+.portal-card { background: white; border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); }
+.portal-header { background: linear-gradient(135deg, #0f172a, #1e3a5f); color: white; padding: 24px; }
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; margin-top: 16px; }
+.stat-box { background: rgba(255,255,255,0.1); border-radius: 12px; padding: 16px; text-align: center; }
+.stat-box .num { font-size: 2rem; font-weight: 900; font-family: 'Baloo 2', cursive; }
+.stat-box .label { font-size: 0.75rem; opacity: 0.8; margin-top: 4px; }
+.portal-body { padding: 24px; }
+.advice-box { background: #f0fdf4; border-radius: 12px; padding: 16px; border-left: 4px solid var(--green); margin-bottom: 12px; }
+.advice-box h4 { color: var(--green-dark); font-size: 0.95rem; margin-bottom: 6px; }
+.advice-box p { font-size: 0.85rem; color: #374151; line-height: 1.6; }
+.week-chart { display: flex; align-items: flex-end; gap: 8px; height: 80px; margin-top: 12px; }
+.bar { background: var(--green); border-radius: 4px 4px 0 0; flex: 1; transition: height 0.5s; min-width: 20px; }
+.bar-label { font-size: 0.7rem; text-align: center; margin-top: 4px; color: var(--muted); }
+
+/* ═══ MISCELLANEOUS ═══ */
+.badge-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+.info-badge { background: #eff6ff; color: #1e40af; padding: 6px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; border: 2px solid #bfdbfe; }
+.tag { background: #dcfce7; color: #166534; padding: 3px 10px; border-radius: 15px; font-size: 0.75rem; font-weight: 700; display: inline-block; margin: 2px; }
+.highlight { background: linear-gradient(to right, #fef08a, #fde047); padding: 2px 6px; border-radius: 6px; font-weight: 700; }
+.ncert-box { background: linear-gradient(135deg, #fef9c3, #fef08a); border-radius: 12px; padding: 14px 16px; margin: 12px 0; border-left: 4px solid var(--yellow); }
+.ncert-box p { font-size: 0.85rem; line-height: 1.7; color: #374151; }
+.ncert-box strong { color: #92400e; }
+hr { border: none; border-top: 2px dashed #e2e8f0; margin: 16px 0; }
+.toast { position: fixed; bottom: 20px; right: 20px; background: var(--green-dark); color: white; padding: 12px 20px; border-radius: 12px; font-weight: 700; z-index: 9999; transform: translateY(100px); transition: transform 0.3s; box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+.toast.show { transform: translateY(0); }
+canvas { display: block; }
+.flex { display: flex; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.gap-2 { gap: 8px; }
+.mb-4 { margin-bottom: 16px; }
+@media(max-width:600px) { .card-grid { grid-template-columns: 1fr; } .practice-options { grid-template-columns: 1fr; } .quiz-options { } }
+.typing { display: inline-block; }
+.typing::after { content: '▋'; animation: blink 0.7s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+select { padding: 8px 14px; border-radius: 10px; border: 2px solid #e2e8f0; font-family: 'Nunito', sans-serif; font-size: 0.9rem; outline: none; cursor: pointer; background: white; }
+select:focus { border-color: var(--green); }
+input[type=text] { padding: 10px 14px; border-radius: 10px; border: 2px solid #e2e8f0; font-family: 'Nunito', sans-serif; font-size: 0.9rem; outline: none; width: 100%; }
+input[type=text]:focus { border-color: var(--green); }
+.star { color: var(--yellow); font-size: 1.2rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="logo">🥗 Mindful Eating — Ch.3</div>
+    <div style="color:rgba(255,255,255,0.7);font-size:0.8rem;">Class 6 Science</div>
+  </div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showSection('theory')">📖 Theory</button>
+    <button class="nav-tab" onclick="showSection('animations')">🎬 Animations</button>
+    <button class="nav-tab" onclick="showSection('models')">🔮 3D Models</button>
+    <button class="nav-tab" onclick="showSection('practice')">✏️ Practice</button>
+    <button class="nav-tab" onclick="showSection('quiz')">🧠 Smart Quiz</button>
+    <button class="nav-tab" onclick="showSection('ai')">🤖 Dr. Alakh</button>
+    <button class="nav-tab" onclick="showSection('games')">🎮 Fun Zone</button>
+    <button class="nav-tab" onclick="showSection('parents')">🧑‍🤝‍🧑 Parents</button>
+  </div>
+</header>
+
+<main>
+
+<!-- ══════════════════════════════════════════
+     📖 THEORY SECTION
+═══════════════════════════════════════════ -->
+<div id="theory" class="section active">
+  <div class="section-title">📖 Theory Cards</div>
+
+  <div class="card-grid" id="theoryCards">
+
+    <div class="theory-card" onclick="toggleCard(this)">
+      <div class="theory-card-header">
+        <span class="icon">🌾</span>
+        <div><h3>What Do We Eat?</h3><small style="opacity:0.8;">Section 3.1</small></div>
+      </div>
+      <div class="theory-card-body">
+        <p>Food is an essential component of our daily life. The Sanskrit saying <strong>annena jātāni jivanti</strong> means <em>"food gives life to living beings."</em></p>
+        <div class="ncert-box"><strong>🎓 NCERT Example:</strong><p>In India, food varies by state. Punjab — Makki di roti, Sarson da saag. Karnataka — Idli, Dosa, Ragi mudde. Manipur — Rice, Eromba, Singju.</p></div>
+        <p>Food diversity is linked to <span class="highlight">locally grown crops</span>, taste preferences, culture, and climate.</p>
+        <div class="badge-row"><span class="tag">Agriculture</span><span class="tag">Culture</span><span class="tag">Diversity</span></div>
+      </div>
+    </div>
+
+    <div class="theory-card" onclick="toggleCard(this)">
+      <div class="theory-card-header" style="background:linear-gradient(135deg,#f97316,#c2410c)">
+        <span class="icon">⚡</span>
+        <div><h3>Carbohydrates</h3><small style="opacity:0.8;">Energy-Giving Food</small></div>
+      </div>
+      <div class="theory-card-body">
+        <p><strong>Carbohydrates</strong> are the primary source of energy. Glucose (a carbohydrate) provides instant energy.</p>
+        <div class="ncert-box"><strong>🎓 NCERT Example:</strong><p>A marathon runner drinks glucose water during a race for instant energy. Common sugar is also a carbohydrate!</p></div>
+        <p><strong>Sources:</strong></p>
+        <div class="badge-row">
+          <span class="nutrient-badge badge-carb">🌾 Wheat</span><span class="nutrient-badge badge-carb">🍚 Rice</span>
+          <span class="nutrient-badge badge-carb">🌽 Maize</span><span class="nutrient-badge badge-carb">🥔 Potato</span>
+          <span class="nutrient-badge badge-carb">🍌 Banana</span><span class="nutrient-badge badge-carb">🥭 Mango</span>
+        </div>
+        <p style="margin-top:8px;">Also called <strong>energy-giving foods</strong>.</p>
+      </div>
+    </div>
+
+    <div class="theory-card" onclick="toggleCard(this)">
+      <div class="theory-card-header" style="background:linear-gradient(135deg,#ec4899,#9d174d)">
+        <span class="icon">🧈</span>
+        <div><h3>Fats</h3><small style="opacity:0.8;">Stored Energy</small></div>
+      </div>
+      <div class="theory-card-body">
+        <p><strong>Fats</strong> are a source of stored energy. They can come from plants or animals.</p>
+        <div class="ncert-box"><strong>🎓 NCERT Example:</strong><p>Laddoos contain besan/aata + ghee + nuts. Ghee provides energy to keep us warm in winters! Polar bears store fat under skin for hibernation.</p></div>
+        <p><strong>Plant sources:</strong> Groundnuts, Walnuts, Almonds, Pumpkin seeds, Sunflower seeds</p>
+        <p><strong>Animal sources:</strong> Ghee, Butter, Curd</p>
+        <div class="badge-row"><span class="nutrient-badge badge-fat">🌰 Nuts</span><span class="nutrient-badge badge-fat">🫒 Oils</span><span class="nutrient-badge badge-fat">🧈 Ghee</span></div>
+      </div>
+    </div>
+
+    <div class="theory-card" onclick="toggleCard(this)">
+      <div class="theory-card-header" style="background:linear-gradient(135deg,#3b82f6,#1e40af)">
+        <span class="icon">💪</span>
+        <div><h3>Proteins</h3><small style="opacity:0.8;">Body-Building Foods</small></div>
+      </div>
+      <div class="theory-card-body">
+        <p><strong>Proteins</strong> help in growth and repair of our body. They are called <strong>body-building foods</strong>.</p>
+        <div class="ncert-box"><strong>🎓 NCERT Example:</strong><p>Sportspersons need proteins in larger quantities to build muscles! Edible mushrooms are also good protein sources.</p></div>
+        <p><strong>Plant sources:</strong> Pulses, Beans, Peas, Soya bean, Nuts</p>
+        <p><strong>Animal sources:</strong> Milk, Paneer, Eggs, Fish, Chicken</p>
+        <div class="badge-row"><span class="nutrient-badge badge-protein">🫘 Dal</span><span class="nutrient-badge badge-protein">🥚 Egg</span><span class="nutrient-badge badge-protein">🐟 Fish</span></div>
+      </div>
+    </div>
+
+    <div class="theory-card" onclick="toggleCard(this)">
+      <div class="theory-card-header" style="background:linear-gradient(135deg,#a855f7,#6d28d9)">
+        <span class="icon">🛡️</span>
+        <div><h3>Vitamins & Minerals</h3><small style="opacity:0.8;">Protective Nutrients</small></div>
+      </div>
+      <div class="theory-card-body">
+        <p>Vitamins and minerals are called <strong>protective nutrients</strong>. Required in small amounts but essential for health.</p>
+        <div class="ncert-box"><strong>🎓 NCERT Case 1:</strong><p>In 1746, Dr James Lind found sailors eating lemons/oranges recovered from scurvy (bleeding gums). Scurvy is caused by Vitamin C deficiency.</p></div>
+        <div class="ncert-box"><strong>🎓 NCERT Case 2:</strong><p>In the 1960s, Indian scientists found goitre (neck swelling) in Himalayan regions due to iodine deficiency. Iodised salt was introduced to fix this!</p></div>
+        <hr>
+        <table style="width:100%;font-size:0.82rem;border-collapse:collapse;">
+          <tr style="background:#f0fdf4;"><th style="padding:6px;text-align:left;">Vitamin/Mineral</th><th>Deficiency Disease</th><th>Symptom</th></tr>
+          <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:6px;">Vitamin A</td><td>Night blindness</td><td>Poor vision</td></tr>
+          <tr style="border-bottom:1px solid #e2e8f0;background:#f9fafb;"><td style="padding:6px;">Vitamin B1</td><td>Beriberi</td><td>Swelling, tingling</td></tr>
+          <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:6px;">Vitamin C</td><td>Scurvy</td><td>Bleeding gums</td></tr>
+          <tr style="border-bottom:1px solid #e2e8f0;background:#f9fafb;"><td style="padding:6px;">Vitamin D</td><td>Rickets</td><td>Soft bones</td></tr>
+          <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:6px;">Calcium</td><td>Bone decay</td><td>Weak bones</td></tr>
+          <tr style="border-bottom:1px solid #e2e8f0;background:#f9fafb;"><td style="padding:6px;">Iodine</td><td>Goitre</td><td>Neck swelling</td></tr>
+          <tr><td style="padding:6px;">Iron</td><td>Anaemia</td><td>Weakness</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="theory-card" onclick="toggleCard(this)">
+      <div class="theory-card-header" style="background:linear-gradient(135deg,#22c55e,#15803d)">
+        <span class="icon">⚖️</span>
+        <div><h3>Balanced Diet</h3><small style="opacity:0.8;">Section 3.4</small></div>
+      </div>
+      <div class="theory-card-body">
+        <p>A <strong>balanced diet</strong> has all essential nutrients, roughage, and water in the right amounts for proper growth.</p>
+        <p>Nutritional needs vary with <span class="highlight">age, gender, physical activity, and health status</span>.</p>
+        <div class="ncert-box"><strong>🎓 NCERT Activity 3.9:</strong><p>Potato wafers: 536 kcal, 35g fat, 53g carbs, 7g protein. Roasted chana: 355 kcal, 6.26g fat, 58g carbs, 18.64g protein. Which is healthier? 🤔</p></div>
+        <p><strong>Junk foods</strong> = High calories + low nutrients. Examples: Potato wafers, candy bars, carbonated drinks.</p>
+      </div>
+    </div>
+
+    <div class="theory-card" onclick="toggleCard(this)">
+      <div class="theory-card-header" style="background:linear-gradient(135deg,#eab308,#a16207)">
+        <span class="icon">🌾</span>
+        <div><h3>Millets — Nutri-Cereals</h3><small style="opacity:0.8;">Section 3.5</small></div>
+      </div>
+      <div class="theory-card-body">
+        <p><strong>Millets</strong> are native crops of India: Jowar, Bajra, Ragi, Sanwa. Also called <strong>nutri-cereals</strong>.</p>
+        <p>✅ Rich in vitamins, minerals (iron, calcium), dietary fibre. ✅ Easily grown in different climates. ✅ Part of Indian diet for centuries!</p>
+        <div class="badge-row"><span class="tag">Jowar</span><span class="tag">Bajra</span><span class="tag">Ragi</span><span class="tag">Sanwa</span></div>
+        <p style="margin-top:8px;">Contribute significantly to a balanced diet for normal body functioning.</p>
+      </div>
+    </div>
+
+    <div class="theory-card" onclick="toggleCard(this)">
+      <div class="theory-card-header" style="background:linear-gradient(135deg,#06b6d4,#0e7490)">
+        <span class="icon">🚜</span>
+        <div><h3>Food Miles & Roughage</h3><small style="opacity:0.8;">Section 3.6</small></div>
+      </div>
+      <div class="theory-card-body">
+        <p><strong>Food Miles</strong>: Total distance a food item travels from producer to consumer. Reducing food miles = less pollution, lower cost, fresher food, supports local farmers.</p>
+        <hr>
+        <p><strong>Roughage (Dietary Fibre)</strong>: Does NOT provide nutrients but helps remove undigested food and ensures smooth passage of stools.</p>
+        <p><strong>Sources:</strong> Green leafy vegetables, fresh fruits, wholegrains, pulses, nuts.</p>
+        <hr>
+        <p><strong>Water</strong>: Helps absorb nutrients, removes waste through sweat and urine. Drink sufficient water daily!</p>
+        <div class="ncert-box"><strong>🎓 Scientist Spotlight:</strong><p>Coluthur Gopalan (1918–2019) analysed 500+ Indian foods and led to India's Mid Day Meal Programme (PM POSHAN) in 2002!</p></div>
+      </div>
+    </div>
+
+  </div><!-- end card-grid -->
+
+  <!-- Clickable Glossary -->
+  <div class="section-title" style="margin-top:32px;">📚 Click-to-Reveal Glossary</div>
+  <div class="glossary-grid">
+    <div class="glossary-item" onclick="this.classList.toggle('open')"><strong>Carbohydrate</strong><span>Primary energy source. Found in grains, fruits, vegetables. Glucose is an example.</span></div>
+    <div class="glossary-item" onclick="this.classList.toggle('open')"><strong>Protein</strong><span>Body-building nutrient. Helps growth and repair. Found in pulses, eggs, milk.</span></div>
+    <div class="glossary-item" onclick="this.classList.toggle('open')"><strong>Fat</strong><span>Stored energy source. From plants (nuts, oil) or animals (ghee, butter).</span></div>
+    <div class="glossary-item" onclick="this.classList.toggle('open')"><strong>Vitamins</strong><span>Protective nutrients needed in small amounts. A, B1, C, D — each prevents specific diseases.</span></div>
+    <div class="glossary-item" onclick="this.classList.toggle('open')"><strong>Minerals</strong><span>Calcium (bones), Iodine (thyroid), Iron (blood). Protective nutrients.</span></div>
+    <div class="glossary-item" onclick="this.classList.toggle('open')"><strong>Roughage</strong><span>Dietary fibre. Helps remove undigested food. Found in vegs, fruits, wholegrains.</span></div>
+    <div class="glossary-item" onclick="this.classList.toggle('open')"><strong>Balanced Diet</strong><span>A diet with all nutrients, roughage and water in right proportions.</span></div>
+    <div class="glossary-item" onclick="this.classList.toggle('open')"><strong>Scurvy</strong><span>Deficiency disease caused by lack of Vitamin C. Symptoms: bleeding gums.</span></div>
+    <div class="glossary-item" onclick="this.classList.toggle('open')"><strong>Rickets</strong><span>Vitamin D deficiency. Causes soft and bent bones.</span></div>
+    <div class="glossary-item" onclick="this.classList.toggle('open')"><strong>Goitre</strong><span>Iodine deficiency. Swelling at front of neck.</span></div>
+    <div class="glossary-item" onclick="this.classList.toggle('open')"><strong>Millets</strong><span>Nutri-cereals: Jowar, Bajra, Ragi, Sanwa. Rich in vitamins, minerals, fibre.</span></div>
+    <div class="glossary-item" onclick="this.classList.toggle('open')"><strong>Food Miles</strong><span>Distance food travels from farm to consumer. Less food miles = fresher, eco-friendly food.</span></div>
+    <div class="glossary-item" onclick="this.classList.toggle('open')"><strong>Nutrients</strong><span>Food components that provide energy, support growth, repair and protect body.</span></div>
+    <div class="glossary-item" onclick="this.classList.toggle('open')"><strong>Iodised Salt</strong><span>Common salt mixed with iodine salts. Prevents goitre. Introduced by Govt of India.</span></div>
+    <div class="glossary-item" onclick="this.classList.toggle('open')"><strong>Fortification</strong><span>Adding nutrients during food processing. E.g., iodised salt, fortified baby foods.</span></div>
+    <div class="glossary-item" onclick="this.classList.toggle('open')"><strong>Culinary Practices</strong><span>Methods of cooking and food preparation. Changed over time: chulha→gas stove; sil-batta→mixer.</span></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     🎬 ANIMATIONS SECTION
+═══════════════════════════════════════════ -->
+<div id="animations" class="section">
+  <div class="section-title">🎬 Interactive Animations</div>
+  <div class="anim-tabs" id="animTabs">
+    <button class="anim-tab active" onclick="switchAnim(0,this)">🔄 Food Plate</button>
+    <button class="anim-tab" onclick="switchAnim(1,this)">⚡ Energy Flow</button>
+    <button class="anim-tab" onclick="switchAnim(2,this)">🧪 Food Tests</button>
+    <button class="anim-tab" onclick="switchAnim(3,this)">🚜 Farm to Plate</button>
+    <button class="anim-tab" onclick="switchAnim(4,this)">💊 Deficiency</button>
+    <button class="anim-tab" onclick="switchAnim(5,this)">🌾 Millets</button>
+    <button class="anim-tab" onclick="switchAnim(6,this)">🗺️ India Food Map</button>
+  </div>
+  <div class="anim-container">
+    <canvas id="animCanvas" class="anim-canvas" width="700" height="380"></canvas>
+  </div>
+  <div class="anim-controls" id="animControls">
+    <button class="btn btn-green" onclick="animAction('play')">▶ Play</button>
+    <button class="btn btn-outline" onclick="animAction('reset')">↺ Reset</button>
+  </div>
+  <div id="animInfo" class="card" style="margin-top:12px;"></div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     🔮 3D MODELS SECTION
+═══════════════════════════════════════════ -->
+<div id="models" class="section">
+  <div class="section-title">🔮 3D Interactive Models</div>
+  <div class="card-grid">
+    <div>
+      <div style="background:#111;border-radius:16px;overflow:hidden;">
+        <canvas id="model3d" width="380" height="320" class="model-canvas" style="width:100%;"></canvas>
+      </div>
+      <div class="anim-tabs" style="margin-top:12px;">
+        <button class="anim-tab active" onclick="switch3D('plate',this)">🍽️ Food Plate</button>
+        <button class="anim-tab" onclick="switch3D('cell',this)">🔬 Cell</button>
+        <button class="anim-tab" onclick="switch3D('pyramid',this)">🏛️ Food Pyramid</button>
+      </div>
+    </div>
+    <div>
+      <div class="model-info">
+        <h3 id="modelTitle" style="font-family:'Baloo 2',cursive;font-size:1.2rem;margin-bottom:10px;">🍽️ Balanced Food Plate</h3>
+        <p id="modelDesc" style="font-size:0.85rem;line-height:1.7;opacity:0.9;">A balanced meal plate showing different food groups. Drag to rotate! The plate is divided into: grains (carbs), protein, vegetables, fruits, and dairy.</p>
+        <hr style="border-color:rgba(255,255,255,0.2);margin:12px 0;">
+        <div id="modelFacts" style="font-size:0.8rem;opacity:0.8;line-height:1.8;">
+          <div>🟢 Half plate = Veggies + Fruits</div>
+          <div>🟡 Quarter plate = Grains/Cereals</div>
+          <div>🔵 Quarter plate = Proteins</div>
+          <div>⚪ Small portion = Dairy</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p style="text-align:center;color:var(--muted);font-size:0.85rem;margin-top:8px;">🖱️ Click and drag the canvas to rotate the 3D model</p>
+</div>
+
+<!-- ══════════════════════════════════════════
+     ✏️ PRACTICE SECTION
+═══════════════════════════════════════════ -->
+<div id="practice" class="section">
+  <div class="section-title">✏️ Practice with Dr. Alakh</div>
+  <div class="doctor-chat">
+    <div class="doctor-header">
+      <div class="doctor-avatar">👨‍⚕️</div>
+      <div class="doctor-name">
+        <strong>Dr. Alakh Pandey</strong>
+        <span>Physics Wallah • Nutrition Expert Mode 🔬</span>
+      </div>
+      <div style="margin-left:auto;color:rgba(255,255,255,0.6);font-size:0.75rem;">NCERT Ch. 3</div>
+    </div>
+    <div class="practice-q-container">
+      <div id="practiceMsg" class="chat-messages">
+        <div class="msg msg-doctor">🙏 <strong>Namaste bacche!</strong> Main Dr. Alakh hoon. Aaj hum Chapter 3 — Mindful Eating practice karenge! Har question mein main tumhare saath hoon. Chalo shuru karte hain! 💪</div>
+      </div>
+      <div id="practiceQuestion"></div>
+    </div>
+    <div class="anim-controls" style="padding:12px;">
+      <button class="btn btn-green" onclick="loadPracticeQ()">▶ Next Question</button>
+      <button class="btn btn-orange" onclick="loadPracticeQ('hard')">🔥 Hard Mode</button>
+    </div>
+  </div>
+
+  <!-- NCERT Fill in blanks -->
+  <div class="card" style="margin-top:20px;">
+    <div class="section-title" style="font-size:1.2rem;">📝 Fill in the Blanks (NCERT Style)</div>
+    <div id="fillBlanks"></div>
+    <button class="btn btn-green" style="margin-top:12px;" onclick="checkBlanks()">✅ Check Answers</button>
+    <div id="blankResult" style="margin-top:12px;"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     🧠 SMART QUIZ SECTION
+═══════════════════════════════════════════ -->
+<div id="quiz" class="section">
+  <div class="section-title">🧠 Smart Adaptive Quiz</div>
+  <div class="quiz-container">
+    <div class="quiz-header">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <div>
+          <div style="font-family:'Baloo 2',cursive;font-size:1.2rem;font-weight:800;">Smart Quiz System</div>
+          <div style="font-size:0.8rem;opacity:0.8;margin-top:4px;">Adaptive difficulty • Remedial hints</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:1.5rem;font-weight:900;font-family:'Baloo 2',cursive;" id="quizScore">0</div>
+          <div style="font-size:0.75rem;opacity:0.7;">Score</div>
+        </div>
+      </div>
+      <div class="quiz-progress"><div class="quiz-progress-fill" id="quizProg" style="width:0%"></div></div>
+      <div style="display:flex;justify-content:space-between;font-size:0.75rem;opacity:0.7;margin-top:6px;">
+        <span id="qNum">Question 1/15</span>
+        <span id="qLevel"></span>
+      </div>
+    </div>
+    <div class="quiz-body" id="quizBody">
+      <div style="text-align:center;padding:40px;">
+        <div style="font-size:3rem;margin-bottom:16px;">🧠</div>
+        <p style="font-size:1.1rem;font-weight:700;margin-bottom:16px;">Ready to test your knowledge?</p>
+        <p style="color:var(--muted);margin-bottom:24px;">15 adaptive questions — gets harder as you improve!</p>
+        <button class="btn btn-purple" style="font-size:1rem;padding:12px 32px;" onclick="startQuiz()">🚀 Start Quiz</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     🤖 AI DOCTOR SECTION
+═══════════════════════════════════════════ -->
+<div id="ai" class="section">
+  <div class="section-title">🤖 Dr. Alakh AI — Ask Anything!</div>
+  <div class="ai-section">
+    <div class="ai-header">
+      <div class="ai-avatar-big">👨‍⚕️</div>
+      <div style="color:white;">
+        <div style="font-family:'Baloo 2',cursive;font-size:1.3rem;font-weight:800;">Dr. Alakh AI</div>
+        <div style="font-size:0.85rem;opacity:0.8;">Powered by Google Gemini • Hindi + English</div>
+        <div style="font-size:0.75rem;opacity:0.6;margin-top:4px;">Chapter 3: Mindful Eating Expert</div>
+      </div>
+      <div style="margin-left:auto;">
+        <div style="width:10px;height:10px;background:#22c55e;border-radius:50%;box-shadow:0 0 8px #22c55e;"></div>
+      </div>
+    </div>
+    <div class="ai-chat-area" id="aiChat">
+      <div class="ai-msg-doc">
+        <strong style="color:var(--green-dark);display:block;margin-bottom:6px;">👨‍⚕️ Dr. Alakh</strong>
+        🙏 Namaste! Main Dr. Alakh hoon — tumhara nutrition expert! Chapter 3 ke baare mein kuch bhi pucho — carbohydrates, vitamins, balanced diet, food tests... Main Hindi aur English dono mein samjhaunga! 🌟
+      </div>
+    </div>
+    <div class="ai-input-area">
+      <div class="lang-toggle">
+        <button class="lang-btn active" id="langEn" onclick="setLang('en')">🇺🇸 English</button>
+        <button class="lang-btn" id="langHi" onclick="setLang('hi')">🇮🇳 Hindi</button>
+        <button class="lang-btn" id="langMix" onclick="setLang('hinglish')">🔀 Hinglish</button>
+      </div>
+      <div class="ai-quick">
+        <button class="quick-btn" onclick="aiQuick('What are carbohydrates?')">Carbohydrates?</button>
+        <button class="quick-btn" onclick="aiQuick('Explain scurvy with example')">Scurvy?</button>
+        <button class="quick-btn" onclick="aiQuick('What is balanced diet?')">Balanced Diet?</button>
+        <button class="quick-btn" onclick="aiQuick('Why are millets called nutri-cereals?')">Millets?</button>
+        <button class="quick-btn" onclick="aiQuick('How to test for starch in food?')">Starch Test?</button>
+        <button class="quick-btn" onclick="aiQuick('What causes goitre?')">Goitre?</button>
+      </div>
+      <div class="ai-input-row">
+        <input class="ai-input" id="aiInput" type="text" placeholder="Ask Dr. Alakh anything about Chapter 3..." onkeypress="if(event.key==='Enter')sendAI()">
+        <button class="btn btn-blue" onclick="sendAI()">Send 📤</button>
+        <button class="btn btn-green" onclick="voiceInput()" title="Voice Input">🎤</button>
+      </div>
+      <div style="font-size:0.75rem;color:var(--muted);margin-top:8px;">
+        💡 Enter your Gemini API key for real AI: 
+        <input type="text" id="geminiKey" placeholder="AIza..." style="width:200px;padding:4px 8px;font-size:0.75rem;border-radius:6px;border:1px solid #e2e8f0;margin-left:4px;">
+        <button onclick="saveKey()" style="margin-left:4px;background:var(--green);color:white;border:none;padding:4px 8px;border-radius:6px;cursor:pointer;font-size:0.75rem;">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     🎮 FUN ZONE SECTION
+═══════════════════════════════════════════ -->
+<div id="games" class="section">
+  <div class="section-title">🎮 Fun Zone</div>
+
+  <!-- Who Am I? -->
+  <div class="game-card">
+    <div class="game-title">🕵️ Who Am I? — Guess the Nutrient!</div>
+    <div class="who-am-i">
+      <div id="whoClue" class="clue">Press "Next Clue" to start!</div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn btn-orange" onclick="nextWhoClue()">💡 Next Clue</button>
+        <button class="btn" style="background:white;color:#7c3aed;font-weight:700;" onclick="checkWho()">✅ Reveal Answer</button>
+        <button class="btn btn-green" onclick="nextWho()">⏭ Next Nutrient</button>
+      </div>
+      <div id="whoAnswer" style="margin-top:12px;font-weight:800;font-size:1.2rem;display:none;padding:12px;background:rgba(255,255,255,0.2);border-radius:10px;"></div>
+    </div>
+  </div>
+
+  <!-- Identify the Disease -->
+  <div class="game-card">
+    <div class="game-title">🏥 Match the Disease — Deficiency Game!</div>
+    <p style="color:var(--muted);font-size:0.85rem;margin-bottom:16px;">Click a symptom card, then click the matching disease!</p>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;">
+      <div style="flex:1;min-width:200px;">
+        <h4 style="margin-bottom:10px;color:var(--orange-dark);">🤒 Symptoms</h4>
+        <div id="symptomCards" class="disease-grid"></div>
+      </div>
+      <div style="flex:1;min-width:200px;">
+        <h4 style="margin-bottom:10px;color:var(--green-dark);">💊 Diseases</h4>
+        <div id="diseaseCards" class="disease-grid"></div>
+      </div>
+    </div>
+    <div id="matchResult" style="margin-top:12px;font-weight:700;color:var(--green-dark);"></div>
+    <button class="btn btn-outline" style="margin-top:12px;" onclick="initMatchGame()">🔄 New Game</button>
+  </div>
+
+  <!-- Experiment Test -->
+  <div class="game-card">
+    <div class="game-title">🧪 Virtual Experiment — Food Tests!</div>
+    <div class="experiment-area">
+      <p style="margin-bottom:12px;font-weight:600;color:#0369a1;">Add reagents to test tubes and observe the colour change!</p>
+      <div style="margin-bottom:12px;">
+        <label style="font-weight:700;margin-right:8px;">Select Food:</label>
+        <select id="foodSelect" onchange="updateTubeColor()">
+          <option value="potato">🥔 Potato</option>
+          <option value="rice">🍚 Rice</option>
+          <option value="peanut">🥜 Peanut</option>
+          <option value="cucumber">🥒 Cucumber</option>
+          <option value="bread">🍞 Bread</option>
+          <option value="egg">🥚 Egg</option>
+          <option value="butter">🧈 Butter</option>
+        </select>
+      </div>
+      <div class="test-tube-row" id="testTubes"></div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:12px;">
+        <button class="btn btn-blue" onclick="addReagent('iodine')">🟫 Add Iodine</button>
+        <button class="btn btn-purple" onclick="addReagent('cuso4')">🔵 Add CuSO₄</button>
+        <button class="btn btn-orange" onclick="addReagent('naoh')">⚗️ Add NaOH</button>
+        <button class="btn btn-outline" onclick="addReagent('paper')">📄 Paper Test</button>
+        <button class="btn" style="background:#64748b;color:white;" onclick="resetTubes()">↺ Reset</button>
+      </div>
+      <div id="expResult" style="background:white;border-radius:10px;padding:14px;font-size:0.9rem;line-height:1.6;border:2px solid #e2e8f0;min-height:60px;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     🧑‍🤝‍🧑 PARENTS PORTAL
+═══════════════════════════════════════════ -->
+<div id="parents" class="section">
+  <div class="section-title">🧑‍🤝‍🧑 Parents Portal</div>
+  <div class="portal-card">
+    <div class="portal-header">
+      <div style="font-family:'Baloo 2',cursive;font-size:1.3rem;font-weight:800;">📊 Learning Report</div>
+      <div style="font-size:0.85rem;opacity:0.7;margin-top:4px;">Chapter 3: Mindful Eating • Updated: Today</div>
+      <div class="stat-grid">
+        <div class="stat-box"><div class="num" id="pScore">0</div><div class="label">Quiz Score</div></div>
+        <div class="stat-box"><div class="num" id="pTime">0m</div><div class="label">Time Spent</div></div>
+        <div class="stat-box"><div class="num" id="pTopics">0/8</div><div class="label">Topics Done</div></div>
+        <div class="stat-box"><div class="num" id="pStreak">🔥0</div><div class="label">Streak</div></div>
+      </div>
+    </div>
+    <div class="portal-body">
+      <h3 style="font-family:'Baloo 2',cursive;margin-bottom:12px;color:var(--green-dark);">Weekly Activity</h3>
+      <div style="display:flex;align-items:flex-end;gap:8px;">
+        <div style="flex:1;" id="weekChart">
+          <div class="week-chart" id="barChart"></div>
+          <div style="display:flex;gap:8px;" id="barLabels"></div>
+        </div>
+      </div>
+      <hr style="margin:20px 0;">
+      <h3 style="font-family:'Baloo 2',cursive;margin-bottom:12px;color:var(--green-dark);">🩺 Dr. Alakh's Advice for Parents</h3>
+      <div class="advice-box">
+        <h4>📚 Chapter Focus</h4>
+        <p>Your child is studying Chapter 3 — Mindful Eating. Key concepts include nutrients (carbohydrates, proteins, fats, vitamins, minerals), balanced diet, and deficiency diseases. Encourage them to connect learning to daily meals!</p>
+      </div>
+      <div class="advice-box">
+        <h4>🥗 Real-Life Activity</h4>
+        <p>While cooking together, ask your child to identify which nutrients are present in each ingredient. E.g., "Dal mein kya hota hai?" (Protein!). Read nutritional labels on packaged foods together!</p>
+      </div>
+      <div class="advice-box">
+        <h4>🎯 Weak Areas to Practice</h4>
+        <p id="weakAreas">Complete the quiz to see weak areas identified by the adaptive system.</p>
+      </div>
+      <div class="advice-box">
+        <h4>💡 Fun Home Experiments</h4>
+        <p>Try the iodine test at home! Put a drop of diluted iodine (from pharmacy) on bread vs cucumber. Bread turns blue-black (starch present!). This is safe and educational! 🧪</p>
+      </div>
+      <hr>
+      <div style="background:linear-gradient(135deg,#f0fdf4,#dcfce7);border-radius:12px;padding:16px;">
+        <h4 style="color:var(--green-dark);margin-bottom:8px;">📬 Generate Progress Report</h4>
+        <p style="font-size:0.85rem;color:#374151;margin-bottom:12px;">Get a detailed PDF report of your child's performance.</p>
+        <button class="btn btn-green" onclick="generateReport()">📄 Generate Report</button>
+        <button class="btn btn-outline" style="margin-left:8px;" onclick="shareReport()">📤 Share</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ════════════════════════════════════════
+// NAVIGATION
+// ════════════════════════════════════════
+let activeSection = 'theory';
+let startTime = Date.now();
+let timeInterval = setInterval(updateTime, 1000);
+let topicsDone = 0;
+let geminiApiKey = localStorage.getItem('geminiKey') || '';
+let aiLang = 'en';
+
+if(geminiApiKey) document.getElementById('geminiKey').value = geminiApiKey;
+
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  activeSection = id;
+  topicsDone = Math.min(8, topicsDone + 1);
+  document.getElementById('pTopics').textContent = topicsDone + '/8';
+  if(id === 'animations') initAnimations();
+  if(id === 'models') init3D();
+  if(id === 'practice') initPractice();
+  if(id === 'quiz') initQuizDisplay();
+  if(id === 'games') initGames();
+}
+
+function updateTime() {
+  let mins = Math.floor((Date.now() - startTime) / 60000);
+  document.getElementById('pTime').textContent = mins + 'm';
+}
+
+function toggleCard(el) {
+  el.classList.toggle('open');
+  showToast('💡 ' + el.querySelector('h3').textContent + ' unlocked!');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ════════════════════════════════════════
+// ANIMATIONS ENGINE
+// ════════════════════════════════════════
+let animIndex = 0;
+let animRunning = false;
+let animFrame = 0;
+let animTimer = null;
+
+const animInfos = [
+  { title: '🍽️ Balanced Food Plate', desc: 'Visualizing the 5 major food groups: Carbohydrates, Proteins, Fats, Vitamins & Minerals. Each segment shows foods from that group.' },
+  { title: '⚡ Energy Flow in Body', desc: 'How carbohydrates → glucose → energy! The body converts food into ATP for all activities.' },
+  { title: '🧪 Three Food Tests', desc: 'Iodine test (starch=blue-black), Paper test (fat=oily patch), Biuret test (protein=violet).' },
+  { title: '🚜 Farm to Plate Journey', desc: 'How wheat becomes chapati: Farmer → Harvest → Threshing → Storage → Grinding → Transport → Your Plate!' },
+  { title: '💊 Deficiency Diseases Map', desc: 'Visual overview of vitamin/mineral deficiencies and their effects on the human body.' },
+  { title: '🌾 Millets Showcase', desc: 'India\'s nutri-cereals: Jowar, Bajra, Ragi, Sanwa — their nutritional profile comparison.' },
+  { title: '🗺️ India Food Diversity Map', desc: 'Traditional foods across Indian states — Punjab, Karnataka, Manipur and more!' }
+];
+
+function switchAnim(idx, el) {
+  document.querySelectorAll('.anim-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  animIndex = idx;
+  animFrame = 0;
+  animRunning = false;
+  clearInterval(animTimer);
+  document.getElementById('animInfo').innerHTML = `<strong>${animInfos[idx].title}</strong><p style="color:var(--muted);font-size:0.9rem;margin-top:6px;">${animInfos[idx].desc}</p>`;
+  drawAnim();
+}
+
+function animAction(a) {
+  if(a === 'play') { animRunning = true; runAnim(); }
+  if(a === 'reset') { animRunning = false; clearInterval(animTimer); animFrame = 0; drawAnim(); }
+}
+
+function initAnimations() {
+  document.getElementById('animInfo').innerHTML = `<strong>${animInfos[0].title}</strong><p style="color:var(--muted);font-size:0.9rem;margin-top:6px;">${animInfos[0].desc}</p>`;
+  drawAnim();
+}
+
+function runAnim() {
+  clearInterval(animTimer);
+  animTimer = setInterval(() => {
+    animFrame++;
+    drawAnim();
+  }, 50);
+}
+
+function drawAnim() {
+  const canvas = document.getElementById('animCanvas');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle = '#0f1f0f';
+  ctx.fillRect(0,0,W,H);
+  
+  if(animIndex === 0) drawFoodPlate(ctx, W, H);
+  else if(animIndex === 1) drawEnergyFlow(ctx, W, H);
+  else if(animIndex === 2) drawFoodTests(ctx, W, H);
+  else if(animIndex === 3) drawFarmToPlate(ctx, W, H);
+  else if(animIndex === 4) drawDeficiency(ctx, W, H);
+  else if(animIndex === 5) drawMillets(ctx, W, H);
+  else if(animIndex === 6) drawIndiaMap(ctx, W, H);
+}
+
+function drawFoodPlate(ctx, W, H) {
+  const cx = W/2, cy = H/2 + 10, r = 140;
+  const segments = [
+    { label: 'Carbs 🌾', color: '#f59e0b', pct: 0.25, foods: 'Wheat, Rice, Bajra' },
+    { label: 'Veggies 🥦', color: '#22c55e', pct: 0.25, foods: 'Spinach, Carrot' },
+    { label: 'Protein 💪', color: '#3b82f6', pct: 0.2, foods: 'Dal, Egg, Paneer' },
+    { label: 'Fruits 🍎', color: '#ec4899', pct: 0.15, foods: 'Mango, Orange' },
+    { label: 'Dairy 🥛', color: '#a78bfa', pct: 0.1, foods: 'Milk, Curd' },
+    { label: 'Fats 🧈', color: '#f97316', pct: 0.05, foods: 'Ghee, Nuts' }
+  ];
+  
+  // Plate shadow
+  ctx.beginPath();
+  ctx.arc(cx+5, cy+5, r+8, 0, Math.PI*2);
+  ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.fill();
+  
+  // Plate bg
+  ctx.beginPath();
+  ctx.arc(cx, cy, r+8, 0, Math.PI*2);
+  ctx.fillStyle = '#f8fafc'; ctx.fill();
+  
+  let startAngle = -Math.PI/2 + (animRunning ? animFrame*0.01 : 0);
+  segments.forEach((seg, i) => {
+    const end = startAngle + seg.pct * Math.PI * 2;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, r, startAngle, end);
+    ctx.closePath();
+    ctx.fillStyle = seg.color;
+    ctx.fill();
+    ctx.strokeStyle = 'white';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    
+    const mid = startAngle + (end - startAngle)/2;
+    const lx = cx + (r*0.65)*Math.cos(mid);
+    const ly = cy + (r*0.65)*Math.sin(mid);
+    ctx.fillStyle = 'white';
+    ctx.font = 'bold 10px Nunito, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(seg.label.split(' ')[1], lx, ly);
+    
+    startAngle = end;
+  });
+  
+  // Center
+  ctx.beginPath();
+  ctx.arc(cx, cy, 30, 0, Math.PI*2);
+  ctx.fillStyle = 'white'; ctx.fill();
+  ctx.fillStyle = '#166534'; ctx.font = 'bold 11px Nunito';
+  ctx.textAlign = 'center';
+  ctx.fillText('Balanced', cx, cy-2);
+  ctx.fillText('Plate', cx, cy+12);
+  
+  // Legend
+  let ly = 40;
+  ctx.font = 'bold 13px Nunito';
+  ctx.fillStyle = '#e2e8f0';
+  ctx.textAlign = 'left';
+  ctx.fillText('Food Groups:', 30, ly);
+  ly += 16;
+  segments.forEach(s => {
+    ctx.fillStyle = s.color;
+    ctx.fillRect(30, ly, 10, 10);
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = '11px Nunito';
+    ctx.fillText(s.label + ' (' + (s.pct*100) + '%)', 45, ly+9);
+    ly += 16;
+  });
+}
+
+function drawEnergyFlow(ctx, W, H) {
+  const t = animFrame * 0.03;
+  const steps = [
+    { x:60, label:'Food 🍚', color:'#f59e0b', icon:'🍚' },
+    { x:180, label:'Glucose', color:'#22c55e', icon:'⚡' },
+    { x:310, label:'Cells 🔬', color:'#3b82f6', icon:'🔬' },
+    { x:430, label:'Energy 💥', color:'#ec4899', icon:'💪' },
+    { x:570, label:'Activity!', color:'#a78bfa', icon:'🏃' }
+  ];
+  
+  ctx.fillStyle = '#0f1f0f'; ctx.fillRect(0,0,W,H);
+  
+  // Title
+  ctx.fillStyle = '#22c55e';
+  ctx.font = 'bold 18px Baloo 2, cursive';
+  ctx.textAlign = 'center';
+  ctx.fillText('⚡ Energy Flow in Our Body', W/2, 35);
+  
+  steps.forEach((step, i) => {
+    const cy = H/2;
+    const pulse = animRunning ? Math.sin(t - i*0.5)*8 : 0;
+    
+    // Arrow
+    if(i < steps.length-1) {
+      const nx = steps[i+1].x;
+      ctx.strokeStyle = `rgba(255,200,0,${0.4 + 0.6*Math.abs(Math.sin(t - i*0.3))})`;
+      ctx.lineWidth = 3;
+      ctx.setLineDash([8, 4]);
+      ctx.beginPath();
+      ctx.moveTo(step.x+35, cy);
+      ctx.lineTo(nx-35, cy);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      // Arrow head
+      ctx.fillStyle = '#fbbf24';
+      ctx.beginPath();
+      ctx.moveTo(nx-30, cy-8); ctx.lineTo(nx-15, cy); ctx.lineTo(nx-30, cy+8);
+      ctx.fill();
+    }
+    
+    // Node
+    ctx.beginPath();
+    ctx.arc(step.x, cy + pulse, 38, 0, Math.PI*2);
+    ctx.fillStyle = step.color + '33'; ctx.fill();
+    ctx.strokeStyle = step.color; ctx.lineWidth = 3; ctx.stroke();
+    
+    ctx.font = '22px serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(step.icon, step.x, cy + pulse + 8);
+    
+    ctx.fillStyle = 'white';
+    ctx.font = 'bold 10px Nunito';
+    ctx.fillText(step.label, step.x, cy + 60);
+  });
+  
+  // Nutrients label
+  ctx.fillStyle = 'rgba(255,255,255,0.5)';
+  ctx.font = '12px Nunito';
+  ctx.textAlign = 'center';
+  ctx.fillText('Carbohydrates → broken down → Glucose → enters cells → releases Energy (ATP)', W/2, H-20);
+}
+
+function drawFoodTests(ctx, W, H) {
+  const tests = [
+    { name: 'Starch Test', reagent: 'Iodine', positive: '#1e3a8a', negative: '#f59e0b', desc: 'Blue-black = Starch present', x: 120 },
+    { name: 'Fat Test', reagent: 'Paper', positive: 'rgba(200,200,200,0.8)', negative: 'white', desc: 'Oily patch = Fat present', x: 350 },
+    { name: 'Protein Test', reagent: 'CuSO₄+NaOH', positive: '#7c3aed', negative: '#22d3ee', desc: 'Violet = Protein present', x: 580 }
+  ];
+  
+  ctx.fillStyle = '#0f2027'; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle = '#22c55e'; ctx.font = 'bold 18px Baloo 2';
+  ctx.textAlign = 'center';
+  ctx.fillText('🧪 Food Tests — Detect Nutrients!', W/2, 35);
+  
+  tests.forEach(test => {
+    const cy = H/2 + 20;
+    const showPositive = animRunning && (animFrame % 120 > 60);
+    
+    // Beaker
+    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(test.x-40, cy-80); ctx.lineTo(test.x-40, cy+40);
+    ctx.arc(test.x, cy+40, 40, Math.PI, 0);
+    ctx.lineTo(test.x+40, cy-80);
+    ctx.stroke();
+    
+    // Liquid
+    const col = showPositive ? test.positive : test.negative;
+    ctx.fillStyle = col;
+    ctx.beginPath();
+    ctx.moveTo(test.x-38, cy-20);
+    ctx.lineTo(test.x-38, cy+40);
+    ctx.arc(test.x, cy+40, 38, Math.PI, 0);
+    ctx.lineTo(test.x+38, cy-20);
+    ctx.closePath();
+    ctx.fill();
+    
+    // Labels
+    ctx.fillStyle = 'white'; ctx.font = 'bold 13px Nunito';
+    ctx.textAlign = 'center';
+    ctx.fillText(test.name, test.x, cy-100);
+    ctx.fillStyle = '#94a3b8'; ctx.font = '11px Nunito';
+    ctx.fillText('Reagent: ' + test.reagent, test.x, cy-85);
+    ctx.fillStyle = showPositive ? '#22c55e' : '#94a3b8';
+    ctx.font = '10px Nunito';
+    ctx.fillText(test.desc, test.x, cy+90);
+    
+    if(showPositive) {
+      ctx.fillStyle = '#22c55e'; ctx.font = 'bold 13px Nunito';
+      ctx.fillText('✅ POSITIVE!', test.x, cy+108);
+    }
+  });
+  
+  ctx.fillStyle = 'rgba(255,255,255,0.5)';
+  ctx.font = '12px Nunito'; ctx.textAlign = 'center';
+  ctx.fillText('Press ▶ Play to see colour change animation', W/2, H-15);
+}
+
+function drawFarmToPlate(ctx, W, H) {
+  const steps = [
+    { x:60, y:90, icon:'👨‍🌾', label:'Farmer\nGrows' },
+    { x:180, y:90, icon:'🌾', label:'Harvest\n& Cut' },
+    { x:300, y:90, icon:'🔨', label:'Thresh &\nWinnow' },
+    { x:420, y:90, icon:'🏚️', label:'Store\nGrains' },
+    { x:540, y:90, icon:'⚙️', label:'Grind &\nPack' },
+    { x:640, y:90, icon:'🚛', label:'Transport\nto Shop' },
+    { x:640, y:240, icon:'🏪', label:'Retail\nShop' },
+    { x:400, y:240, icon:'👨‍🍳', label:'Cook\nChapati' },
+    { x:200, y:240, icon:'🍽️', label:'Food on\nYour Plate!' }
+  ];
+  
+  ctx.fillStyle = '#0a1628'; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle = '#f59e0b'; ctx.font = 'bold 16px Baloo 2';
+  ctx.textAlign = 'center';
+  ctx.fillText('🚜 Story of Chapati: Farm to Plate', W/2, 28);
+  
+  steps.forEach((step, i) => {
+    const active = animRunning ? Math.floor(animFrame/30) % steps.length === i : false;
+    
+    // Arrow
+    if(i < steps.length-1) {
+      const ns = steps[i+1];
+      ctx.strokeStyle = active ? '#22c55e' : 'rgba(255,255,255,0.2)';
+      ctx.lineWidth = active ? 3 : 1.5;
+      ctx.setLineDash([5, 3]);
+      ctx.beginPath();
+      ctx.moveTo(step.x + 28, step.y);
+      ctx.lineTo(ns.x - 28, ns.y);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    
+    // Node
+    ctx.beginPath();
+    ctx.arc(step.x, step.y, active ? 32 : 28, 0, Math.PI*2);
+    ctx.fillStyle = active ? '#15803d' : '#1e3a5f';
+    ctx.fill();
+    ctx.strokeStyle = active ? '#22c55e' : '#3b82f6';
+    ctx.lineWidth = 2; ctx.stroke();
+    
+    ctx.font = '20px serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(step.icon, step.x, step.y+7);
+    
+    ctx.fillStyle = active ? '#22c55e' : '#94a3b8';
+    ctx.font = active ? 'bold 10px Nunito' : '9px Nunito';
+    ctx.textAlign = 'center';
+    step.label.split('\n').forEach((line, j) => {
+      ctx.fillText(line, step.x, step.y + 46 + j*12);
+    });
+  });
+  
+  // Food miles label
+  const totalSteps = 9;
+  ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 11px Nunito';
+  ctx.textAlign = 'center';
+  ctx.fillText('🗺️ FOOD MILES = Total distance from farm to your plate!', W/2, H-15);
+}
+
+function drawDeficiency(ctx, W, H) {
+  const diseases = [
+    { name:'Scurvy', vitamin:'Vitamin C', symptom:'Bleeding Gums', food:'🍊 Lemon, Amla', x:100, y:100, color:'#ef4444' },
+    { name:'Rickets', vitamin:'Vitamin D', symptom:'Soft Bones', food:'🌞 Sunlight, Milk', x:260, y:100, color:'#f97316' },
+    { name:'Beriberi', vitamin:'Vitamin B1', symptom:'Swelling, Tingling', food:'🌾 Whole Grains', x:420, y:100, color:'#eab308' },
+    { name:'Goitre', vitamin:'Iodine', symptom:'Neck Swelling', food:'🧂 Iodised Salt', x:580, y:100, color:'#a855f7' },
+    { name:'Anaemia', vitamin:'Iron', symptom:'Weakness', food:'🥬 Leafy Vegs', x:180, y:250, color:'#3b82f6' },
+    { name:'Night\nBlindness', vitamin:'Vitamin A', symptom:'Poor Vision', food:'🥕 Carrot, Papaya', x:380, y:250, color:'#22c55e' }
+  ];
+  
+  ctx.fillStyle = '#0f0f2e'; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle = '#f0abfc'; ctx.font = 'bold 17px Baloo 2';
+  ctx.textAlign = 'center';
+  ctx.fillText('💊 Deficiency Diseases Map', W/2, 30);
+  
+  const pulse = animRunning ? Math.sin(animFrame*0.05)*3 : 0;
+  
+  diseases.forEach(d => {
+    ctx.beginPath();
+    ctx.arc(d.x, d.y+pulse, 52, 0, Math.PI*2);
+    ctx.fillStyle = d.color + '22'; ctx.fill();
+    ctx.strokeStyle = d.color; ctx.lineWidth = 2; ctx.stroke();
+    
+    ctx.fillStyle = d.color; ctx.font = 'bold 12px Nunito';
+    ctx.textAlign = 'center';
+    d.name.split('\n').forEach((line, j) => ctx.fillText(line, d.x, d.y + pulse - 18 + j*14));
+    
+    ctx.fillStyle = 'rgba(255,255,255,0.7)'; ctx.font = '9px Nunito';
+    ctx.fillText('Lack: ' + d.vitamin, d.x, d.y + pulse + 2);
+    ctx.fillText(d.symptom, d.x, d.y + pulse + 14);
+    
+    ctx.fillStyle = d.color + 'cc'; ctx.font = '9px Nunito';
+    ctx.fillText(d.food, d.x, d.y + pulse + 68);
+  });
+}
+
+function drawMillets(ctx, W, H) {
+  const millets = [
+    { name:'Jowar', color:'#f59e0b', x:120, fiber:'High', protein:'11g', x2:120 },
+    { name:'Bajra', color:'#22c55e', x:240, fiber:'Medium', protein:'11g', x2:240 },
+    { name:'Ragi', color:'#ec4899', x:360, fiber:'High', protein:'7g', x2:360 },
+    { name:'Sanwa', color:'#3b82f6', x:480, fiber:'Medium', protein:'6g', x2:480 },
+    { name:'Wheat', color:'#94a3b8', x:610, fiber:'Low', protein:'13g', x2:610 }
+  ];
+  
+  ctx.fillStyle = '#0f1f0f'; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 17px Baloo 2';
+  ctx.textAlign = 'center';
+  ctx.fillText('🌾 Millets — India\'s Nutri-Cereals vs Wheat', W/2, 30);
+  
+  const maxH = 150;
+  const proteins = [11, 11, 7, 6, 13];
+  const maxP = Math.max(...proteins);
+  
+  millets.forEach((m, i) => {
+    const barH = animRunning ? Math.min((proteins[i]/maxP) * maxH, (animFrame*2)) : (proteins[i]/maxP)*maxH;
+    const by = 300;
+    
+    // Bar
+    ctx.fillStyle = m.color + 'aa';
+    ctx.fillRect(m.x-25, by - barH, 50, barH);
+    ctx.strokeStyle = m.color; ctx.lineWidth = 2;
+    ctx.strokeRect(m.x-25, by - barH, 50, barH);
+    
+    // Value
+    ctx.fillStyle = m.color; ctx.font = 'bold 12px Nunito';
+    ctx.textAlign = 'center';
+    ctx.fillText(proteins[i]+'g', m.x, by - barH - 8);
+    
+    // Name
+    ctx.fillStyle = 'white'; ctx.font = 'bold 11px Nunito';
+    ctx.fillText(m.name, m.x, by + 18);
+    
+    if(i < 4) {
+      ctx.fillStyle = '#22c55e'; ctx.font = '9px Nunito';
+      ctx.fillText('✅ Millet', m.x, by + 32);
+    } else {
+      ctx.fillStyle = '#94a3b8'; ctx.font = '9px Nunito';
+      ctx.fillText('Cereal', m.x, by + 32);
+    }
+  });
+  
+  ctx.fillStyle = 'rgba(255,255,255,0.5)'; ctx.font = '11px Nunito';
+  ctx.textAlign = 'center';
+  ctx.fillText('Y-axis = Protein per 100g  |  Millets also rich in Iron, Calcium, Fiber!', W/2, H-15);
+}
+
+function drawIndiaMap(ctx, W, H) {
+  ctx.fillStyle = '#0a1628'; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle = '#22c55e'; ctx.font = 'bold 17px Baloo 2';
+  ctx.textAlign = 'center';
+  ctx.fillText('🗺️ India Food Diversity', W/2, 30);
+  
+  // Simplified India outline (approximate)
+  ctx.strokeStyle = '#22c55e'; ctx.lineWidth = 2;
+  ctx.fillStyle = 'rgba(34,197,94,0.1)';
+  ctx.beginPath();
+  ctx.ellipse(350, 210, 130, 160, 0.05, 0, Math.PI*2);
+  ctx.fill(); ctx.stroke();
+  
+  const states = [
+    { name:'Punjab', food:'Makki di Roti\nSarson da Saag', x:250, y:100, color:'#f59e0b' },
+    { name:'Karnataka', food:'Idli, Dosa\nRagi Mudde', x:300, y:310, color:'#ec4899' },
+    { name:'Manipur', food:'Rice, Eromba\nSingju', x:520, y:160, color:'#a855f7' },
+    { name:'Gujarat', food:'Dhokla, Thepla\nFafda', x:180, y:230, color:'#f97316' },
+    { name:'Bengal', food:'Rice, Fish\nRosogolla', x:470, y:230, color:'#3b82f6' }
+  ];
+  
+  const pulse = animRunning ? Math.abs(Math.sin(animFrame*0.04))*5 : 0;
+  
+  states.forEach(s => {
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, 10+pulse, 0, Math.PI*2);
+    ctx.fillStyle = s.color + 'aa'; ctx.fill();
+    ctx.strokeStyle = s.color; ctx.lineWidth = 2; ctx.stroke();
+    
+    ctx.fillStyle = s.color; ctx.font = 'bold 10px Nunito';
+    ctx.textAlign = 'center';
+    ctx.fillText(s.name, s.x, s.y - 18);
+    
+    ctx.fillStyle = 'rgba(255,255,255,0.7)'; ctx.font = '8px Nunito';
+    s.food.split('\n').forEach((line, j) => ctx.fillText(line, s.x, s.y + 24 + j*10));
+  });
+  
+  ctx.fillStyle = 'rgba(255,255,255,0.4)'; ctx.font = '11px Nunito';
+  ctx.textAlign = 'center';
+  ctx.fillText('Traditional food is based on locally grown crops!', W/2, H-15);
+}
+
+// ════════════════════════════════════════
+// 3D MODELS
+// ════════════════════════════════════════
+let model3DData = { type: 'plate', rx: 0.3, ry: 0, drag: false, lx: 0, ly: 0 };
+
+function init3D() {
+  const c = document.getElementById('model3d');
+  if(!c) return;
+  c.addEventListener('mousedown', e => { model3DData.drag=true; model3DData.lx=e.clientX; model3DData.ly=e.clientY; });
+  c.addEventListener('mousemove', e => {
+    if(!model3DData.drag) return;
+    model3DData.ry += (e.clientX - model3DData.lx)*0.01;
+    model3DData.rx += (e.clientY - model3DData.ly)*0.005;
+    model3DData.lx = e.clientX; model3DData.ly = e.clientY;
+    draw3D();
+  });
+  c.addEventListener('mouseup', () => model3DData.drag=false);
+  c.addEventListener('touchstart', e => { model3DData.drag=true; model3DData.lx=e.touches[0].clientX; model3DData.ly=e.touches[0].clientY; });
+  c.addEventListener('touchmove', e => {
+    if(!model3DData.drag) return;
+    model3DData.ry += (e.touches[0].clientX - model3DData.lx)*0.01;
+    model3DData.rx += (e.touches[0].clientY - model3DData.ly)*0.005;
+    model3DData.lx = e.touches[0].clientX; model3DData.ly = e.touches[0].clientY;
+    draw3D(); e.preventDefault();
+  }, {passive:false});
+  
+  let autoT = setInterval(() => {
+    if(!model3DData.drag) { model3DData.ry += 0.01; draw3D(); }
+  }, 30);
+  
+  draw3D();
+}
+
+function switch3D(type, el) {
+  document.querySelectorAll('.anim-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  model3DData.type = type;
+  const infos = {
+    plate: { title:'🍽️ Balanced Food Plate', desc:'A balanced meal plate showing different food groups. Drag to rotate!', facts:['🟢 Half plate = Veggies + Fruits','🟡 Quarter plate = Grains/Cereals','🔵 Quarter plate = Proteins','⚪ Small portion = Dairy'] },
+    cell: { title:'🔬 Nutrient in Cell', desc:'Nutrients entering a cell — proteins for repair, glucose for energy!', facts:['⚡ Glucose → ATP energy','💪 Amino acids → Proteins','🛡️ Vitamins → Enzymes','💧 Water → Transport medium'] },
+    pyramid: { title:'🏛️ Food Pyramid', desc:'The traditional food pyramid showing recommended servings of each food group.', facts:['🔝 Fats & Sweets — least','🥛 Dairy + Protein — moderate','🥦 Veggies + Fruits — more','🌾 Grains — most (base)'] }
+  };
+  const info = infos[type];
+  document.getElementById('modelTitle').textContent = info.title;
+  document.getElementById('modelDesc').textContent = info.desc;
+  document.getElementById('modelFacts').innerHTML = info.facts.map(f=>`<div>${f}</div>`).join('');
+  draw3D();
+}
+
+function draw3D() {
+  const c = document.getElementById('model3d');
+  if(!c) return;
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height;
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle = '#111'; ctx.fillRect(0,0,W,H);
+  
+  if(model3DData.type === 'plate') draw3DPlate(ctx, W, H);
+  else if(model3DData.type === 'cell') draw3DCell(ctx, W, H);
+  else draw3DPyramid(ctx, W, H);
+}
+
+function draw3DPlate(ctx, W, H) {
+  const cx = W/2, cy = H/2;
+  const rx = model3DData.ry;
+  const a = model3DData.rx;
+  const scaleY = Math.cos(a) * 0.5 + 0.1;
+  const w = 160, h = 160*scaleY;
+  
+  // Shadow
+  ctx.beginPath();
+  ctx.ellipse(cx+6, cy+h+8, w+10, (h+10)*0.3, 0, 0, Math.PI*2);
+  ctx.fillStyle = 'rgba(0,0,0,0.4)'; ctx.fill();
+  
+  // Plate bottom edge
+  const segments = [
+    '#f59e0b','#22c55e','#3b82f6','#ec4899','#a78bfa','#f97316'
+  ];
+  const labels = ['🌾','🥦','💪','🍎','🥛','🧈'];
+  
+  let startA = rx;
+  segments.forEach((col, i) => {
+    const end = startA + (Math.PI*2/segments.length);
+    
+    // 3D depth
+    if(Math.sin(startA+(end-startA)/2) > 0) {
+      ctx.beginPath();
+      ctx.moveTo(cx + w*Math.cos(startA), cy + h*Math.sin(startA));
+      ctx.arc(cx, cy, w, startA, end, false);
+      ctx.lineTo(cx + w*Math.cos(end), cy+20 + h*Math.sin(end));
+      ctx.arc(cx, cy+20, w, end, startA, true);
+      ctx.closePath();
+      ctx.fillStyle = col+'88'; ctx.fill();
+    }
+    
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, w, startA, end, false);
+    ctx.closePath();
+    ctx.fillStyle = col + '99'; ctx.fill();
+    ctx.strokeStyle = 'white'; ctx.lineWidth = 1.5; ctx.stroke();
+    
+    const mid = startA + (end-startA)/2;
+    ctx.font = '18px serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(labels[i], cx + w*0.65*Math.cos(mid), cy + h*0.65*Math.sin(mid)+6);
+    
+    startA = end;
+  });
+  
+  // Center
+  ctx.beginPath();
+  ctx.arc(cx, cy, 30, 0, Math.PI*2);
+  ctx.fillStyle = 'white'; ctx.fill();
+  ctx.fillStyle = '#166534'; ctx.font = 'bold 9px Nunito';
+  ctx.textAlign = 'center';
+  ctx.fillText('Balanced', cx, cy+1); ctx.fillText('Plate', cx, cy+12);
+  
+  ctx.fillStyle = 'rgba(255,255,255,0.5)'; ctx.font = '11px Nunito';
+  ctx.textAlign = 'center';
+  ctx.fillText('← Drag to rotate →', cx, H-15);
+}
+
+function draw3DCell(ctx, W, H) {
+  const cx = W/2, cy = H/2;
+  
+  // Cell membrane
+  const grad = ctx.createRadialGradient(cx-30, cy-30, 10, cx, cy, 120);
+  grad.addColorStop(0, '#1e3a5f');
+  grad.addColorStop(1, '#0f172a');
+  ctx.beginPath();
+  ctx.ellipse(cx, cy, 130, 100, model3DData.ry*0.2, 0, Math.PI*2);
+  ctx.fillStyle = grad; ctx.fill();
+  ctx.strokeStyle = '#3b82f6'; ctx.lineWidth = 3; ctx.stroke();
+  
+  // Nucleus
+  ctx.beginPath();
+  ctx.ellipse(cx, cy, 40, 35, 0, 0, Math.PI*2);
+  ctx.fillStyle = '#7c3aed88'; ctx.fill();
+  ctx.strokeStyle = '#a78bfa'; ctx.lineWidth = 2; ctx.stroke();
+  ctx.fillStyle = 'white'; ctx.font = '10px Nunito'; ctx.textAlign = 'center';
+  ctx.fillText('DNA', cx, cy+4);
+  
+  // Nutrient particles
+  const particles = [
+    {x:cx-80, y:cy-40, color:'#f59e0b', label:'Glucose ⚡'},
+    {x:cx+75, y:cy-30, color:'#3b82f6', label:'Protein 💪'},
+    {x:cx-60, y:cy+50, color:'#22c55e', label:'Vitamin 🛡️'},
+    {x:cx+60, y:cy+50, color:'#ec4899', label:'Mineral 💎'}
+  ];
+  
+  particles.forEach(p => {
+    const ox = Math.sin(model3DData.ry + p.x)*5;
+    ctx.beginPath();
+    ctx.arc(p.x+ox, p.y, 15, 0, Math.PI*2);
+    ctx.fillStyle = p.color+'aa'; ctx.fill();
+    ctx.strokeStyle = p.color; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = 'white'; ctx.font = '7px Nunito'; ctx.textAlign = 'center';
+    const parts = p.label.split(' ');
+    ctx.fillText(parts[1], p.x+ox, p.y+3);
+    ctx.fillStyle = p.color; ctx.font = 'bold 8px Nunito';
+    ctx.fillText(p.label, p.x+ox, p.y+28);
+  });
+}
+
+function draw3DPyramid(ctx, W, H) {
+  const cx = W/2;
+  const layers = [
+    { label:'Fats & Sweets 🧈', color:'#ef4444', h:50, w:80, y:50 },
+    { label:'Dairy & Proteins 🥛💪', color:'#f97316', h:55, w:140, y:100 },
+    { label:'Vegetables & Fruits 🥦🍎', color:'#22c55e', h:60, w:210, y:155 },
+    { label:'Grains & Cereals 🌾', color:'#f59e0b', h:65, w:290, y:215 }
+  ];
+  
+  ctx.fillStyle = 'rgba(0,0,0,0)';
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle = '#111'; ctx.fillRect(0,0,W,H);
+  
+  ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 15px Baloo 2';
+  ctx.textAlign = 'center';
+  ctx.fillText('🏛️ Food Pyramid', W/2, 30);
+  
+  const tilt = Math.sin(model3DData.ry)*20;
+  
+  layers.forEach((layer, i) => {
+    const y = layer.y + 30;
+    const hw = layer.w/2;
+    
+    // 3D side
+    ctx.beginPath();
+    ctx.moveTo(cx+hw+tilt, y); ctx.lineTo(cx+hw+tilt+15, y+10);
+    ctx.lineTo(cx+hw+tilt+15, y+layer.h+10); ctx.lineTo(cx+hw+tilt, y+layer.h);
+    ctx.closePath();
+    ctx.fillStyle = layer.color+'55'; ctx.fill();
+    
+    // Main face
+    ctx.beginPath();
+    ctx.rect(cx-hw+tilt, y, layer.w, layer.h);
+    ctx.fillStyle = layer.color+'99'; ctx.fill();
+    ctx.strokeStyle = layer.color; ctx.lineWidth = 1.5; ctx.stroke();
+    
+    ctx.fillStyle = 'white'; ctx.font = 'bold 10px Nunito';
+    ctx.textAlign = 'center';
+    ctx.fillText(layer.label, cx+tilt, y + layer.h/2 + 4);
+  });
+  
+  ctx.fillStyle = 'rgba(255,255,255,0.4)'; ctx.font = '10px Nunito';
+  ctx.textAlign = 'center';
+  ctx.fillText('← Drag to rotate 3D →', W/2, H-15);
+}
+
+// ════════════════════════════════════════
+// PRACTICE QUESTIONS
+// ════════════════════════════════════════
+const practiceQs = [
+  { q: 'Which food component provides instant energy?', opts: ['Protein', 'Glucose (Carbohydrate)', 'Fat', 'Vitamin C'], ans: 1, exp: '⚡ Sahi jawab! Glucose ek carbohydrate hai jo instant energy deta hai. Isliye marathon runners glucose water peete hain!' },
+  { q: 'What disease is caused by Vitamin C deficiency?', opts: ['Rickets', 'Beriberi', 'Scurvy', 'Goitre'], ans: 2, exp: '🍊 Bilkul sahi! Scurvy Vitamin C ki kami se hota hai. Symptoms hain — bleeding gums. Lemons aur oranges se treat hota hai!' },
+  { q: 'Proteins are called _______ foods.', opts: ['Energy-giving', 'Body-building', 'Protective', 'Junk'], ans: 1, exp: '💪 Excellent! Proteins body-building foods hain — ye hamare body ke growth aur repair mein help karte hain!' },
+  { q: 'Which test is used to detect starch in food?', opts: ['Biuret test', 'Paper test', 'Iodine test', 'Glucose test'], ans: 2, exp: '🧪 Wahh! Iodine test se starch detect karte hain. Starch hone par iodine blue-black ho jaata hai!' },
+  { q: 'Millets are also known as:', opts: ['Junk cereals', 'Nutri-cereals', 'Energy cereals', 'Super grains'], ans: 1, exp: '🌾 Perfect! Millets ko nutri-cereals kehte hain — ye vitamins, minerals aur dietary fibre se bharpur hote hain!' },
+  { q: 'Swelling at front of neck is a symptom of:', opts: ['Scurvy', 'Rickets', 'Beriberi', 'Goitre'], ans: 3, exp: '🧂 Bilkul! Goitre iodine ki kami se hota hai. Iodised salt se ye problem solve ki gayi!' },
+  { q: 'Dietary fibre is also called:', opts: ['Roughage', 'Starch', 'Protein', 'Mineral'], ans: 0, exp: '🌿 Correct! Dietary fibre ko roughage bhi kehte hain. Ye digestion help karta hai aur smooth stool passage ensure karta hai.' },
+  { q: 'Which food is rich in Vitamin D?', opts: ['Lemon', 'Sunlight exposure + Milk', 'Green chilli', 'Pomegranate'], ans: 1, exp: '☀️ Sahi! Vitamin D sunlight exposure se naturally banta hai. Milk, butter, fish, eggs bhi sources hain.' },
+  { q: 'What is food miles?', opts: ['Calories in food', 'Distance food travels from farm to consumer', 'Speed of digestion', 'Nutritional value'], ans: 1, exp: '🚜 Waah! Food miles matlab food ki journey from farm to your plate. Kam food miles = fresher food + less pollution!' },
+  { q: 'Which scientist initiated nutrition research in India?', opts: ['C.V. Raman', 'Coluthur Gopalan', 'Homi Bhabha', 'James Lind'], ans: 1, exp: '🔬 Brilliant! Coluthur Gopalan ne 500+ Indian foods analyse kiye aur Mid Day Meal Programme ke foundation daale!' }
+];
+
+let pCurrent = 0;
+let pMode = 'normal';
+
+function initPractice() {
+  generateFillBlanks();
+  loadPracticeQ();
+}
+
+function loadPracticeQ(mode) {
+  if(mode) pMode = mode;
+  const qDiv = document.getElementById('practiceQuestion');
+  const msgDiv = document.getElementById('practiceMsg');
+  const q = practiceQs[Math.floor(Math.random() * practiceQs.length)];
+  
+  qDiv.innerHTML = `
+    <div class="practice-q">
+      <p>🩺 <strong>Dr. Alakh:</strong> "${q.q}"</p>
+      <div class="practice-options">
+        ${q.opts.map((o,i) => `<button class="opt-btn" onclick="checkPractice(this,${i},${q.ans},'${q.exp.replace(/'/g,"\\'")}',${q.opts.length})">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}
+      </div>
+    </div>`;
+}
+
+function checkPractice(btn, chosen, correct, exp, total) {
+  const btns = btn.parentElement.querySelectorAll('.opt-btn');
+  btns.forEach((b,i) => { b.disabled = true; if(i===correct) b.classList.add('correct'); });
+  if(chosen !== correct) btn.classList.add('wrong');
+  
+  const msgDiv = document.getElementById('practiceMsg');
+  const msg = document.createElement('div');
+  msg.className = `msg ${chosen===correct ? 'msg-correct' : 'msg-wrong'}`;
+  msg.innerHTML = chosen===correct ? `✅ <strong>Bilkul sahi!</strong> ${exp}` : `❌ <strong>Galat!</strong> ${exp}`;
+  msgDiv.appendChild(msg);
+  msgDiv.scrollTop = msgDiv.scrollHeight;
+  
+  if(chosen === correct) showToast('🎉 Correct! +10 points');
+}
+
+// Fill in Blanks
+const blanks = [
+  { q: 'Glucose is an example of a _____.', ans: 'carbohydrate', hint: 'energy-giving food' },
+  { q: 'Proteins are called _____ foods.', ans: 'body-building', hint: 'muscle growth' },
+  { q: 'Deficiency of Vitamin C causes _____.', ans: 'scurvy', hint: 'bleeding gums' },
+  { q: 'Millets are also called _____.', ans: 'nutri-cereals', hint: 'nutrition-rich grains' },
+  { q: 'Iodine deficiency causes _____.', ans: 'goitre', hint: 'neck swelling' }
+];
+
+function generateFillBlanks() {
+  const div = document.getElementById('fillBlanks');
+  div.innerHTML = blanks.map((b,i) => `
+    <div style="margin-bottom:12px;">
+      <p style="font-weight:600;margin-bottom:6px;">${i+1}. ${b.q} <em style="color:var(--muted);font-size:0.8rem;">(Hint: ${b.hint})</em></p>
+      <input type="text" id="blank${i}" placeholder="Type your answer..." style="max-width:300px;">
+    </div>
+  `).join('');
+}
+
+function checkBlanks() {
+  let score = 0;
+  blanks.forEach((b,i) => {
+    const inp = document.getElementById('blank'+i);
+    const val = inp.value.trim().toLowerCase();
+    if(val === b.ans.toLowerCase() || b.ans.toLowerCase().includes(val)) {
+      inp.style.borderColor = '#22c55e'; inp.style.background = '#f0fdf4';
+      score++;
+    } else {
+      inp.style.borderColor = '#ef4444'; inp.style.background = '#fef2f2';
+      inp.placeholder = 'Answer: ' + b.ans;
+    }
+  });
+  document.getElementById('blankResult').innerHTML = `<div style="background:${score>=4?'#f0fdf4':'#fef9c3'};border-radius:10px;padding:12px;border:2px solid ${score>=4?'#22c55e':'#fbbf24'};">Score: <strong>${score}/${blanks.length}</strong> ${score>=4?'🎉 Excellent!':'💪 Keep practicing!'}</div>`;
+}
+
+// ════════════════════════════════════════
+// SMART QUIZ
+// ════════════════════════════════════════
+const allQuestions = [
+  { q:"Which of these is NOT a source of carbohydrates?", opts:["Rice","Potato","Groundnut","Banana"], ans:2, level:"easy", topic:"carbs", explain:"Groundnut is a source of FAT and protein, not carbohydrates. Rice, potato, banana are all carb sources." },
+  { q:"James Lind in 1746 discovered the cure for which disease?", opts:["Rickets","Scurvy","Beriberi","Goitre"], ans:1, level:"medium", topic:"vitamins", explain:"James Lind observed sailors eating lemons/oranges recovered from scurvy (Vitamin C deficiency) — bleeding & swollen gums." },
+  { q:"When iodine is added to starch-containing food, the colour turns:", opts:["Red","Yellow","Blue-Black","Violet"], ans:2, level:"easy", topic:"tests", explain:"Iodine turns BLUE-BLACK when it reacts with starch. This is the iodine test for detecting starch in food." },
+  { q:"Polar bears store fat for:", opts:["Swimming","Hibernation","Attracting mates","Color"], ans:1, level:"easy", topic:"fat", explain:"Polar bears accumulate fat under their skin to survive months-long winter sleep (hibernation) without eating!" },
+  { q:"Which food group helps repair and build muscles?", opts:["Carbohydrates","Vitamins","Proteins","Fats"], ans:2, level:"easy", topic:"protein", explain:"Proteins are body-building nutrients — they help in growth AND repair of the body. Sportspersons need extra protein!" },
+  { q:"What color appears in the protein test (Biuret test)?", opts:["Blue-black","Orange","Violet","Green"], ans:2, level:"medium", topic:"tests", explain:"Adding copper sulphate + caustic soda (NaOH) to protein gives VIOLET color — this is the biuret test!" },
+  { q:"Which is a 'nutri-cereal' (millet)?", opts:["Wheat","Rice","Ragi","Barley"], ans:2, level:"easy", topic:"millets", explain:"Ragi (finger millet) is a nutri-cereal! Jowar, Bajra, Sanwa are other millets — native crops of India." },
+  { q:"Vitamin D deficiency causes:", opts:["Scurvy","Goitre","Rickets","Anaemia"], ans:2, level:"easy", topic:"vitamins", explain:"Rickets! Vitamin D helps the body absorb calcium for bone/teeth health. Deficiency = soft and bent bones." },
+  { q:"Roughage in food helps in:", opts:["Energy production","Removing undigested food","Building muscles","Fighting diseases"], ans:1, level:"medium", topic:"roughage", explain:"Roughage (dietary fibre) does NOT provide nutrients but helps remove undigested food and ensures smooth passage of stools." },
+  { q:"The distance a food item travels from producer to consumer is called:", opts:["Carbon footprint","Food miles","Food chain","Food web"], ans:1, level:"medium", topic:"foodmiles", explain:"FOOD MILES! Reducing food miles = less pollution, fresher food, lower cost, supports local farmers." },
+  { q:"Which mineral is a component of blood?", opts:["Calcium","Iodine","Iron","Sodium"], ans:2, level:"medium", topic:"minerals", explain:"Iron is an important component of blood (hemoglobin). Iron deficiency causes anaemia — weakness, shortness of breath." },
+  { q:"Annena jātāni jivanti means:", opts:["Food is energy","Food gives life to living beings","Eat healthy live healthy","Milk is life"], ans:1, level:"hard", topic:"intro", explain:"This Sanskrit saying from Taittiriya Upanishad means 'food gives life to living beings' — जो जीव हैं वो अन्न से ही जीते हैं!" },
+  { q:"Which is a junk food?", opts:["Roasted chana","Idli","Potato wafers","Ragi mudde"], ans:2, level:"easy", topic:"diet", explain:"Potato wafers are junk food — high calories from fat (35g per 100g!) but low protein, vitamins, and dietary fibre." },
+  { q:"Iodised salt was introduced to prevent:", opts:["Scurvy","Rickets","Goitre","Beriberi"], ans:2, level:"medium", topic:"minerals", explain:"Goitre (neck swelling) is caused by iodine deficiency. In the 1960s, Government of India introduced iodised salt!" },
+  { q:"What is the function of Vitamin A?", opts:["Keeps heart healthy","Keeps eyes and skin healthy","Helps absorb calcium","Builds blood"], ans:1, level:"medium", topic:"vitamins", explain:"Vitamin A keeps eyes and skin healthy. Deficiency causes night blindness — loss of vision in darkness!" }
+];
+
+let quizState = { qIdx:0, score:0, answered:false, level:'easy', wrongTopics:[], started:false };
+
+function initQuizDisplay() { /* ready state shown by default */ }
+
+function startQuiz() {
+  quizState = { qIdx:0, score:0, answered:false, level:'easy', wrongTopics:[], started:true };
+  renderQuiz();
+}
+
+function renderQuiz() {
+  const qs = allQuestions;
+  const q = qs[quizState.qIdx % qs.length];
+  document.getElementById('qNum').textContent = `Question ${quizState.qIdx+1}/${qs.length}`;
+  document.getElementById('qLevel').textContent = `Level: ${q.level.charAt(0).toUpperCase()+q.level.slice(1)}`;
+  document.getElementById('quizProg').style.width = ((quizState.qIdx/qs.length)*100)+'%';
+  document.getElementById('quizScore').textContent = quizState.score;
+  
+  document.getElementById('quizBody').innerHTML = `
+    <div class="quiz-q">${quizState.qIdx+1}. ${q.q} <span class="level-badge level-${q.level}">${q.level}</span></div>
+    <div class="quiz-options">
+      ${q.opts.map((o,i) => `<button class="quiz-opt" onclick="answerQuiz(${i},${q.ans},'${q.explain.replace(/'/g,"\\'")}',this)">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}
+    </div>
+    <div class="quiz-feedback" id="qFeedback"></div>
+    <div style="margin-top:16px;display:flex;gap:10px;justify-content:flex-end;" id="qNext" style="display:none"></div>
+  `;
+}
+
+function answerQuiz(chosen, correct, explain, btn) {
+  if(quizState.answered) return;
+  quizState.answered = true;
+  const btns = btn.parentElement.querySelectorAll('.quiz-opt');
+  btns.forEach((b,i) => { b.disabled=true; if(i===correct) b.classList.add('correct'); });
+  if(chosen !== correct) { btn.classList.add('wrong'); }
+  else { quizState.score += 10; document.getElementById('quizScore').textContent = quizState.score; document.getElementById('pScore').textContent = quizState.score; }
+  
+  const fb = document.getElementById('qFeedback');
+  fb.className = `quiz-feedback show ${chosen===correct?'feedback-correct':'feedback-wrong'}`;
+  fb.innerHTML = `${chosen===correct?'✅ Correct!':'❌ Wrong!'} ${explain} ${chosen!==correct?'<br>💡 <strong>Correct answer:</strong> '+allQuestions[quizState.qIdx%allQuestions.length].opts[correct]:''}`;
+  
+  if(chosen !== correct) quizState.wrongTopics.push(allQuestions[quizState.qIdx%allQuestions.length].topic);
+  
+  setTimeout(() => {
+    quizState.qIdx++;
+    quizState.answered = false;
+    if(quizState.qIdx >= allQuestions.length) showQuizResult();
+    else renderQuiz();
+  }, 2200);
+}
+
+function showQuizResult() {
+  const pct = (quizState.score / (allQuestions.length*10)) * 100;
+  const grade = pct >= 80 ? '🏆 Excellent!' : pct >= 60 ? '👍 Good!' : '💪 Practice More!';
+  document.getElementById('quizBody').innerHTML = `
+    <div class="quiz-score">
+      <div class="score-circle" style="--pct:${pct*3.6}deg">${quizState.score}</div>
+      <h3 style="font-family:'Baloo 2',cursive;font-size:1.5rem;margin-bottom:8px;">${grade}</h3>
+      <p style="color:var(--muted);">Score: ${quizState.score}/${allQuestions.length*10} (${Math.round(pct)}%)</p>
+      ${quizState.wrongTopics.length ? `<p style="margin-top:12px;color:var(--orange-dark);font-size:0.85rem;">📌 Review topics: ${[...new Set(quizState.wrongTopics)].join(', ')}</p>` : ''}
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:20px;flex-wrap:wrap;">
+        <button class="btn btn-purple" onclick="startQuiz()">🔄 Retry Quiz</button>
+        <button class="btn btn-green" onclick="showSection('theory')">📖 Review Theory</button>
+      </div>
+    </div>`;
+  document.getElementById('weakAreas').textContent = quizState.wrongTopics.length ? 'Weak areas: ' + [...new Set(quizState.wrongTopics)].join(', ') : 'Great performance! No major weak areas.';
+  updateWeekChart();
+}
+
+function updateWeekChart() {
+  const days = ['M','T','W','T','F','S','S'];
+  const scores = [0,0,0,0,0,0, Math.min(quizState.score, 100)];
+  const bc = document.getElementById('barChart');
+  const bl = document.getElementById('barLabels');
+  if(!bc) return;
+  bc.innerHTML = scores.map((s,i) => `<div class="bar" style="height:${s}%;background:${i===6?'var(--green)':'#94a3b8'}"></div>`).join('');
+  bl.innerHTML = days.map((d,i) => `<div class="bar-label" style="flex:1;color:${i===6?'var(--green-dark)':'var(--muted)'}">${d}</div>`).join('');
+}
+
+// ════════════════════════════════════════
+// AI DOCTOR (GEMINI)
+// ════════════════════════════════════════
+function setLang(lang) {
+  aiLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(lang==='en'?'langEn':lang==='hi'?'langHi':'langMix').classList.add('active');
+}
+
+function saveKey() {
+  geminiApiKey = document.getElementById('geminiKey').value.trim();
+  localStorage.setItem('geminiKey', geminiApiKey);
+  showToast('🔑 API Key saved!');
+}
+
+function aiQuick(q) {
+  document.getElementById('aiInput').value = q;
+  sendAI();
+}
+
+function voiceInput() {
+  if(!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+    showToast('❌ Voice not supported in this browser'); return;
+  }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const r = new SR();
+  r.lang = aiLang === 'hi' ? 'hi-IN' : 'en-IN';
+  r.start();
+  r.onresult = e => { document.getElementById('aiInput').value = e.results[0][0].transcript; sendAI(); };
+  r.onerror = () => showToast('🎤 Voice input failed');
+  showToast('🎤 Listening...');
+}
+
+async function sendAI() {
+  const input = document.getElementById('aiInput');
+  const q = input.value.trim();
+  if(!q) return;
+  
+  const chat = document.getElementById('aiChat');
+  const userMsg = document.createElement('div');
+  userMsg.className = 'ai-msg-user';
+  userMsg.textContent = q;
+  chat.appendChild(userMsg);
+  input.value = '';
+  
+  const loadMsg = document.createElement('div');
+  loadMsg.className = 'ai-msg-doc';
+  loadMsg.innerHTML = `<strong style="color:var(--green-dark);display:block;margin-bottom:6px;">👨‍⚕️ Dr. Alakh</strong><div class="loading-dots"><span></span><span></span><span></span></div>`;
+  chat.appendChild(loadMsg);
+  chat.scrollTop = chat.scrollHeight;
+  
+  try {
+    let reply = '';
+    if(geminiApiKey) {
+      const langInstr = aiLang === 'hi' ? 'Respond in Hindi.' : aiLang === 'hinglish' ? 'Respond in Hinglish (mix of Hindi and English).' : 'Respond in English.';
+      const systemPrompt = `You are Dr. Alakh Pandey, a friendly and enthusiastic science teacher for Class 6 students. You are an expert on NCERT Chapter 3 "Mindful Eating: A Path to a Healthy Body". ${langInstr} Keep responses concise (3-4 sentences), use emojis, and give NCERT examples. Explain in a fun, engaging way for 11-12 year olds. Focus ONLY on Chapter 3 topics: food components (carbohydrates, proteins, fats, vitamins, minerals), balanced diet, food tests (iodine, paper, biuret), millets, food miles, deficiency diseases.`;
+      
+      const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=' + geminiApiKey, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contents: [{ parts: [{ text: systemPrompt + '\n\nStudent asks: ' + q }] }] })
+      });
+      const data = await res.json();
+      reply = data.candidates?.[0]?.content?.parts?.[0]?.text || 'Sorry, API error. Please check your Gemini API key.';
+    } else {
+      reply = getLocalReply(q);
+    }
+    
+    loadMsg.innerHTML = `<strong style="color:var(--green-dark);display:block;margin-bottom:6px;">👨‍⚕️ Dr. Alakh</strong>${reply}`;
+  } catch(e) {
+    loadMsg.innerHTML = `<strong style="color:var(--green-dark);display:block;margin-bottom:6px;">👨‍⚕️ Dr. Alakh</strong>${getLocalReply(q)}`;
+  }
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function getLocalReply(q) {
+  q = q.toLowerCase();
+  if(q.includes('carbohydrate') || q.includes('carb')) return '⚡ Carbohydrates are the PRIMARY energy source! Glucose (a carbohydrate) gives INSTANT energy — that\'s why marathon runners drink glucose water! Sources: wheat, rice, potato, banana, mango. Common sugar is also a carbohydrate! 🌾';
+  if(q.includes('scurvy')) return '🍊 Scurvy is caused by Vitamin C deficiency! In 1746, Dr. James Lind found sailors on long voyages got scurvy (bleeding gums). Sailors who ate lemons and oranges recovered! Vitamin C is found in amla, guava, lemon, orange, green chilli. 🩺';
+  if(q.includes('protein')) return '💪 Proteins are BODY-BUILDING foods! They help in growth and repair. Sportspersons need extra protein for muscles! Plant sources: pulses, beans, peas, soya bean, nuts. Animal sources: milk, paneer, egg, fish, chicken. Even mushrooms are good protein sources! 🍄';
+  if(q.includes('millet') || q.includes('ragi') || q.includes('bajra') || q.includes('jowar')) return '🌾 Millets (Jowar, Bajra, Ragi, Sanwa) are NUTRI-CEREALS — native crops of India! They\'re rich in vitamins, minerals (iron, calcium), and dietary fibre. They can grow in different climates and have been part of Indian diet for centuries! 🇮🇳';
+  if(q.includes('balanced diet')) return '⚖️ A balanced diet has ALL essential nutrients (carbs, proteins, fats, vitamins, minerals), roughage, and water in RIGHT amounts! Nutritional needs vary by age, gender, physical activity. Avoid junk food (high fat/sugar, low nutrients)! 🥗';
+  if(q.includes('goitre') || q.includes('iodine')) return '🧂 Goitre is caused by IODINE deficiency — swelling at the front of the neck! In the 1960s, Indian scientists found this was common in Himalayan regions. The solution? Iodised salt (common salt + iodine). Government of India made this mandatory! 🏥';
+  if(q.includes('vitamin d') || q.includes('rickets')) return '☀️ Vitamin D helps the body absorb calcium for BONE and TEETH health! Deficiency causes RICKETS — soft and bent bones. Best source? SUNLIGHT! Your body makes Vitamin D naturally in sunlight. Also from milk, butter, fish, eggs! 🦴';
+  if(q.includes('starch') || q.includes('iodine test')) return '🧪 IODINE TEST for Starch: Put 2-3 drops of diluted iodine solution on food. If it turns BLUE-BLACK → starch is present! Potato and bread will turn blue-black, but cucumber won\'t. This is a simple home experiment too! 🔬';
+  if(q.includes('food miles')) return '🚜 Food Miles = the TOTAL DISTANCE a food item travels from farm to your plate! Less food miles = fresher food, less pollution, lower cost, supports local farmers. Story of chapati: Farmer → Harvest → Threshing → Storage → Grinding → Transport → Your Plate! 🍽️';
+  if(q.includes('fat')) return '🧈 Fats are stored energy! Polar bears store fat for hibernation (months without eating!). Plant fats: groundnuts, walnuts, almonds, pumpkin seeds, sunflower seeds. Animal fats: ghee, butter, curd. Traditional laddoos have ghee + nuts = energy for winter! ❄️';
+  if(q.includes('anaemia') || q.includes('iron')) return '🩸 Anaemia is caused by IRON deficiency! Iron is an important component of blood (hemoglobin). Symptoms: weakness, shortness of breath. Sources: green leafy vegetables, beetroot, pomegranate. Eat your palak and chukander! 🥬';
+  return `🙏 Great question about Chapter 3! I can help you with carbohydrates, proteins, fats, vitamins, minerals, balanced diet, food tests (iodine/starch, paper/fat, biuret/protein), millets, deficiency diseases (scurvy, rickets, goitre, beriberi, anaemia), food miles, and more. Add your Gemini API key for full AI responses! 💡 Try asking: "What is scurvy?" or "Explain balanced diet"`;
+}
+
+// ════════════════════════════════════════
+// FUN ZONE — Who Am I?
+// ════════════════════════════════════════
+const whoAmIData = [
+  { clues: ['I provide instant energy', 'Glucose is my example', 'Wheat, rice, and potato have me', 'Marathon runners drink me before races!'], answer: 'Carbohydrate ⚡' },
+  { clues: ['I help build muscles', 'Sportspersons need me more', 'Dal, egg, paneer contain me', 'I help repair the body too!'], answer: 'Protein 💪' },
+  { clues: ['I am stored energy', 'Polar bears store me for hibernation', 'Ghee and nuts contain me', 'Laddoos are made with me!'], answer: 'Fat 🧈' },
+  { clues: ['I turn blue-black with iodine', 'Potato and bread contain me', 'I am a type of carbohydrate', 'Cucumber does NOT have me'], answer: 'Starch 🌾' },
+  { clues: ['My deficiency causes bleeding gums', 'James Lind discovered my cure in 1746', 'Lemons and oranges have me', 'I prevent scurvy!'], answer: 'Vitamin C 🍊' },
+  { clues: ['I help absorb calcium for bones', 'Sunlight helps make me', 'My deficiency causes Rickets', 'Milk and eggs have me'], answer: 'Vitamin D ☀️' },
+  { clues: ['My deficiency causes goitre', 'I am found in iodised salt', 'Himalayan regions lack me in soil', 'I help physical and mental activities'], answer: 'Iodine 🧂' },
+  { clues: ['I am in blood (hemoglobin)', 'My deficiency causes anaemia', 'Beetroot and pomegranate have me', 'Leafy vegetables are my best source'], answer: 'Iron 🩸' }
+];
+
+let whoIdx = 0;
+let whoClueIdx = 0;
+
+function initGames() {
+  whoIdx = Math.floor(Math.random() * whoAmIData.length);
+  whoClueIdx = 0;
+  document.getElementById('whoClue').textContent = '🕵️ Click "Next Clue" to start!';
+  document.getElementById('whoAnswer').style.display = 'none';
+  initMatchGame();
+  initTubes();
+}
+
+function nextWhoClue() {
+  const w = whoAmIData[whoIdx];
+  if(whoClueIdx < w.clues.length) {
+    document.getElementById('whoClue').textContent = `Clue ${whoClueIdx+1}: ${w.clues[whoClueIdx]}`;
+    whoClueIdx++;
+  } else {
+    document.getElementById('whoClue').textContent = '🤔 That\'s all the clues! Can you guess?';
+  }
+  document.getElementById('whoAnswer').style.display = 'none';
+}
+
+function checkWho() {
+  const ans = document.getElementById('whoAnswer');
+  ans.textContent = '✅ I am: ' + whoAmIData[whoIdx].answer;
+  ans.style.display = 'block';
+  showToast('Revealed: ' + whoAmIData[whoIdx].answer);
+}
+
+function nextWho() {
+  whoIdx = (whoIdx + 1) % whoAmIData.length;
+  whoClueIdx = 0;
+  document.getElementById('whoClue').textContent = '🕵️ Click "Next Clue" to start!';
+  document.getElementById('whoAnswer').style.display = 'none';
+}
+
+// Match the Disease
+const matchData = [
+  { symptom: '🩸 Bleeding Gums', disease: 'Scurvy', icon:'🍊' },
+  { symptom: '🦴 Soft Bent Bones', disease: 'Rickets', icon:'☀️' },
+  { symptom: '🫁 Swollen Neck', disease: 'Goitre', icon:'🧂' },
+  { symptom: '😴 Weakness, Breathlessness', disease: 'Anaemia', icon:'🥬' },
+  { symptom: '👁️ Poor Vision in Dark', disease: 'Night Blindness', icon:'🥕' },
+  { symptom: '🤲 Tingling in Hands', disease: 'Beriberi', icon:'🌾' }
+];
+
+let selectedSymptom = null;
+let matchScore = 0;
+
+function initMatchGame() {
+  matchScore = 0;
+  selectedSymptom = null;
+  const shuffled = [...matchData].sort(() => Math.random()-0.5);
+  const diseases = [...matchData].sort(() => Math.random()-0.5);
+  
+  document.getElementById('symptomCards').innerHTML = shuffled.map((m,i) => `
+    <div class="disease-card" onclick="selectSymptom(this,'${m.disease}')" id="sym_${m.disease.replace(/\s/g,'_')}">
+      <div class="disease-icon">${m.icon}</div>
+      <div style="font-size:0.8rem;font-weight:700;">${m.symptom}</div>
+    </div>`).join('');
+  
+  document.getElementById('diseaseCards').innerHTML = diseases.map(m => `
+    <div class="disease-card" onclick="matchDisease(this,'${m.disease}')" id="dis_${m.disease.replace(/\s/g,'_')}">
+      <div class="disease-icon">💊</div>
+      <div style="font-size:0.8rem;font-weight:700;">${m.disease}</div>
+    </div>`).join('');
+  
+  document.getElementById('matchResult').textContent = '';
+}
+
+function selectSymptom(el, disease) {
+  document.querySelectorAll('#symptomCards .disease-card').forEach(c => c.style.borderColor = 'transparent');
+  el.style.borderColor = 'var(--orange)';
+  selectedSymptom = disease;
+}
+
+function matchDisease(el, disease) {
+  if(!selectedSymptom) { showToast('👆 Select a symptom first!'); return; }
+  if(selectedSymptom === disease) {
+    const sid = document.getElementById('sym_'+selectedSymptom.replace(/\s/g,'_'));
+    if(sid) sid.classList.add('matched');
+    el.classList.add('matched');
+    el.style.borderColor = 'var(--green)';
+    matchScore++;
+    document.getElementById('matchResult').textContent = `✅ Correct! Score: ${matchScore}/${matchData.length}`;
+    showToast('✅ Matched: ' + disease);
+    if(matchScore === matchData.length) { document.getElementById('matchResult').textContent = '🎉 Perfect! All matched! Score: 6/6 ⭐⭐⭐'; showToast('🏆 Perfect Score!'); }
+  } else {
+    el.style.background = '#fef2f2';
+    setTimeout(() => el.style.background = '', 500);
+    document.getElementById('matchResult').textContent = '❌ Wrong match! Try again.';
+    showToast('❌ Wrong! Try again.');
+  }
+  selectedSymptom = null;
+  document.querySelectorAll('#symptomCards .disease-card').forEach(c => c.style.borderColor = 'transparent');
+}
+
+// Virtual Experiment
+const foodData = {
+  potato: { starch:true, fat:false, protein:false },
+  rice: { starch:true, fat:false, protein:false },
+  peanut: { starch:false, fat:true, protein:true },
+  cucumber: { starch:false, fat:false, protein:false },
+  bread: { starch:true, fat:false, protein:false },
+  egg: { starch:false, fat:false, protein:true },
+  butter: { starch:false, fat:true, protein:false }
+};
+
+let tubeState = { iodine:false, cuso4:false, naoh:false, paper:false };
+
+function initTubes() {
+  tubeState = { iodine:false, cuso4:false, naoh:false, paper:false };
+  const div = document.getElementById('testTubes');
+  div.innerHTML = `
+    <div class="test-tube-wrap">
+      <div class="test-tube" id="tube1"><div class="test-tube-fill" id="fill1" style="background:rgba(200,230,255,0.6)"></div></div>
+      <div class="test-tube-label">Original</div>
+    </div>
+    <div class="test-tube-wrap">
+      <div class="test-tube" id="tube2"><div class="test-tube-fill" id="fill2" style="background:rgba(200,230,255,0.4)"></div></div>
+      <div class="test-tube-label">After Test</div>
+    </div>`;
+  document.getElementById('expResult').textContent = 'Select a food above and add a reagent to see what happens!';
+}
+
+function addReagent(reagent) {
+  const food = document.getElementById('foodSelect').value;
+  const fd = foodData[food];
+  const fill2 = document.getElementById('fill2');
+  let result = '';
+  tubeState[reagent] = true;
+  
+  if(reagent === 'iodine') {
+    if(fd.starch) {
+      fill2.style.background = '#1e3a8a';
+      result = `🔵 BLUE-BLACK colour! ✅ STARCH is PRESENT in ${food}! The iodine reacted with the starch molecules.`;
+    } else {
+      fill2.style.background = '#f59e0b';
+      result = `🟡 Stays orange-brown. ❌ No starch in ${food}. The iodine did not change colour.`;
+    }
+  } else if(reagent === 'paper') {
+    if(fd.fat) {
+      result = `📄 OILY PATCH appears on paper! ✅ FAT is PRESENT in ${food}! Hold against light — you can see through the oily spot.`;
+      fill2.style.background = 'rgba(200,200,200,0.8)';
+    } else {
+      result = `📄 No oily patch. ❌ No fat detected in ${food}.`;
+    }
+  } else if(reagent === 'cuso4' && !tubeState.naoh) {
+    fill2.style.background = '#2563eb88';
+    result = '🔵 Added Copper Sulphate (CuSO₄). Now add NaOH (caustic soda) for the protein test!';
+  } else if(reagent === 'naoh' && tubeState.cuso4) {
+    if(fd.protein) {
+      fill2.style.background = '#7c3aed';
+      result = `🟣 VIOLET colour! ✅ PROTEIN is PRESENT in ${food}! This is the biuret test — CuSO₄ + NaOH reacts with protein.`;
+    } else {
+      fill2.style.background = '#22d3ee';
+      result = `🩵 Stays blue. ❌ No protein detected in ${food}.`;
+    }
+  } else if(reagent === 'naoh' && !tubeState.cuso4) {
+    result = '⚠️ Add Copper Sulphate first, THEN add NaOH for the protein test!';
+  }
+  
+  document.getElementById('expResult').textContent = result;
+  showToast('🧪 Reagent added!');
+}
+
+function resetTubes() {
+  initTubes();
+}
+
+function updateTubeColor() {
+  initTubes();
+}
+
+// ════════════════════════════════════════
+// PARENTS PORTAL
+// ════════════════════════════════════════
+function generateReport() {
+  showToast('📄 Report generated! (In full app, this would download a PDF)');
+  document.getElementById('pStreak').textContent = '🔥3';
+}
+
+function shareReport() {
+  showToast('📤 Share link copied! (Demo mode)');
+}
+
+// ════════════════════════════════════════
+// INIT
+// ════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+  // Pre-open first theory card
+  document.querySelector('.theory-card').classList.add('open');
+  updateWeekChart();
+  // Auto-init animations when tab is shown
+});
+
+// Open first theory card by default
+window.addEventListener('load', () => {
+  document.querySelector('.theory-card').classList.add('open');
+  updateWeekChart();
+});
+</script>
+</body>
+</html>
